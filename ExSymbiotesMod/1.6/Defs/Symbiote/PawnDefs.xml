@@ -201,6 +201,9 @@
 		</race>
 		<uiIconPath>Things/Pawn/Grendel/GrendelSymbiote</uiIconPath>
 		<comps Inherit="False">
+			<li>
+				<compClass>CompAttachBase</compClass>
+			</li>
 			<li Class="ExSymbiotes.CompProperties_GrendelSymbiote"/>
 			<li Class="CompProperties_Studiable">
 				<frequencyTicks>120000</frequencyTicks>
@@ -323,7 +326,7 @@
 		<label>grendel symbiote</label>
 		<race>ExSymbiotes_SymbioteGrendel</race>
 		<isBoss>true</isBoss>
-		<overrideDeathOnDownedChance>0.9</overrideDeathOnDownedChance>
+		<overrideDeathOnDownedChance>1</overrideDeathOnDownedChance>
 		<immuneToGameConditionEffects>true</immuneToGameConditionEffects>
 		<abilities>
 			<li>ExSymbiotes_GrendelLeap</li>
