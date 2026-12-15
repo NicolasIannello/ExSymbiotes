@@ -222,6 +222,7 @@
     </ThingDef>
 
     <!--        CORES       -->
+    <!-- remove: socialPropernessMatters - orderedTakeGroup - CompProperties_Drug / change: drugCategory to None-->
     <ThingDef Name="ExSymbiotes_SymbioticCore" ParentName="ResourceBase">
         <defName>ExSymbiotes_SymbioticCore</defName>
         <label>symbiotic core (Black)</label>
