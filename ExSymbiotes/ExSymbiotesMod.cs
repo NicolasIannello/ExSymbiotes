@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -19,7 +20,7 @@ namespace ExSymbiotes
         public ExSymbiotesMod(ModContentPack content) : base(content)
         {
             Harmony = new Harmony("com.eximeisty.ExSymbiotes");
-            Harmony.PatchAll();
+            Harmony.PatchAll(Assembly.GetExecutingAssembly());
             Instance = this;
             Settings = GetSettings<ExSymbiotesSettings>();
         }
