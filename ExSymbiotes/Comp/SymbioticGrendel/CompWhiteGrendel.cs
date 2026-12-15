@@ -25,7 +25,7 @@ namespace ExSymbiotes
         base.PostDraw();
         GrendelThingWithComps comp = ((GrendelThingWithComps)parent);
         Vector3 drawPos = this.parent.DrawPos;
-        drawPos.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+        drawPos.y = AltitudeLayer.PawnUnused.AltitudeFor();
         Material material = mat_south;
         bool flying = comp.flying;
         switch (comp.target.Rotation.AsInt)
