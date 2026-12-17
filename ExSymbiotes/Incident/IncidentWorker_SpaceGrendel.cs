@@ -12,7 +12,10 @@ namespace ExSymbiotes
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            QuestUtility.GenerateQuestAndMakeAvailable(ExSymbiotesDefOf.ExSymbiotes_GrendelAsteroid, 1f);
+            QuestScriptDef quest = ExSymbiotesDefOf.ExSymbiotes_GrendelTile;
+            if (ModsConfig.OdysseyActive && Rand.Chance(70f / 100f))
+                quest = ExSymbiotesDefOf.ExSymbiotes_GrendelAsteroid;
+            QuestUtility.GenerateQuestAndMakeAvailable(quest, 1f);
             return true;
         }
     

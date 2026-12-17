@@ -99,7 +99,6 @@ namespace ExSymbiotes
         public static IncidentDef ExSymbiotes_SymbioteMass_Incident;
         public static IncidentDef ExSymbiotes_SymbiotePack;
         public static IncidentDef ExSymbiotes_SymbiotePackRed;
-        [MayRequireOdyssey] 
         public static IncidentDef ExSymbiotes_SpaceGrendel;
         public static IncidentDef ExSymbiotes_IncidentStrangeAsteroid;
         public static IncidentDef ExSymbiotes_IncidentStrangeAsteroidRed;
@@ -119,6 +118,7 @@ namespace ExSymbiotes
         public static PawnKindDef ExSymbiotes_Symbiote_PawnKindRed;
         [MayRequireOdyssey]
         public static QuestScriptDef ExSymbiotes_GrendelAsteroid;
+        public static QuestScriptDef ExSymbiotes_GrendelTile;
         public static ThingDef ExSymbiotes_SymbioteScythe;
         public static ThingDef ExSymbiotes_SymbioteMass_Black;
         public static ThingDef ExSymbiotes_SymbioteMass_Red;

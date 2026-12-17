@@ -17,4 +17,54 @@
         </questDescriptionRules>
         <root Class="ExSymbiotes.QuestNode_Root_Intro" />
     </QuestScriptDef>
+
+    <QuestScriptDef>
+        <defName>ExSymbiotes_GrendelTile</defName>
+        <randomlySelectable>false</randomlySelectable>
+        <defaultChallengeRating>4</defaultChallengeRating>
+        <rootSelectionWeight>0</rootSelectionWeight>
+        <isRootSpecial>true</isRootSpecial>
+        <autoAccept>true</autoAccept>
+        <questNameRules>
+            <rulesStrings>
+                <li>questName->Symbiotic asteroid</li>
+            </rulesStrings>
+        </questNameRules>
+        <questDescriptionRules>
+            <rulesStrings>
+                <li>questDescription->A symbiotic asteroid has crashed in the planet. It is unkown what lies there.Will periodically launch symbiotic pods until deal with or until it consumes itself.</li>
+            </rulesStrings>
+        </questDescriptionRules>
+        <questDescriptionAndNameRules>
+            <rulesStrings>
+            </rulesStrings>
+        </questDescriptionAndNameRules>
+        <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+        <root Class="QuestNode_Sequence">
+            <nodes>
+                <li Class="ExSymbiotes.QuestNode_Root_TileGrendel"/>
+
+                <li Class="QuestNode_Delay">
+                    <delayTicks>$delayTicks1</delayTicks>
+                    <node Class="QuestNode_Sequence">
+                        <nodes>
+                            <li Class="QuestNode_Incident">
+                                <incidentDef>ExSymbiotes_SymbiotePackDropPod</incidentDef>
+                            </li>
+                            <li Class="QuestNode_Delay">
+                                <delayTicks>$delayTicks2</delayTicks>
+                                <node Class="QuestNode_Sequence">
+                                    <nodes>
+                                        <li Class="QuestNode_Incident">
+                                            <incidentDef>ExSymbiotes_SymbiotePackDropPod</incidentDef>
+                                        </li>
+                                    </nodes>
+                                </node>
+                            </li>
+                        </nodes>
+                    </node>
+                </li>
+            </nodes>
+        </root>
+    </QuestScriptDef>
 </Defs>
