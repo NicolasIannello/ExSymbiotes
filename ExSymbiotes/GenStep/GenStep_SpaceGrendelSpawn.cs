@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace ExSymbiotes
@@ -22,10 +23,11 @@ namespace ExSymbiotes
     {
       base.PostMapInitialized(map, parms);
 
-      Pawn grendel = PawnGenerator.GeneratePawn(
-        ExSymbiotesDefOf.ExSymbiotes_GrendelSymbiote_PawnKind, 
-        Find.FactionManager.FirstFactionOfDef(ExSymbiotesDefOf.ExSymbiotes_Symbiotes));
-      GenSpawn.Spawn(grendel, map.Center, map).TryGetComp<CompGrendelSymbiote>().cocoons = MapGenerator.GetVar<List<IntVec3>>("ExSymbiotes_cocoons");
+      var quests = Find.QuestManager.ActiveQuestsListForReading.Where(q => q.QuestLookTargets.Any(t => t.Tile == map.Tile) && (q.root == ExSymbiotesDefOf.ExSymbiotes_GrendelTile || q.root == ExSymbiotesDefOf.ExSymbiotes_GrendelAsteroid)).ToList();
+      Pawn grendel = PawnGenerator.GeneratePawn(ExSymbiotesDefOf.ExSymbiotes_GrendelSymbiote_PawnKind, Find.FactionManager.FirstFactionOfDef(ExSymbiotesDefOf.ExSymbiotes_Symbiotes));
+      CompGrendelSymbiote comp = GenSpawn.Spawn(grendel, map.Center, map).TryGetComp<CompGrendelSymbiote>();
+      comp.cocoons = MapGenerator.GetVar<List<IntVec3>>("ExSymbiotes_cocoons");
+      comp.quest = quests[0];
     }
   }
 }

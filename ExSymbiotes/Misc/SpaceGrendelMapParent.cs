@@ -11,11 +11,8 @@ namespace ExSymbiotes
         public override bool ShouldRemoveMapNow(out bool alsoRemoveWorldObject)
         {
             alsoRemoveWorldObject = false;
-            if(quest != null && quest.State != QuestState.Ongoing)
-                return base.ShouldRemoveMapNow(out alsoRemoveWorldObject);
-            foreach (Pawn pawn in this.Map.mapPawns.AllPawnsSpawned)
-                if (pawn.def == ExSymbiotesDefOf.ExSymbiotes_SymbioteGrendel) 
-                    return false;
+            if(quest != null && quest.State == QuestState.Ongoing)
+                return false;
             return base.ShouldRemoveMapNow(out alsoRemoveWorldObject);
         }
         

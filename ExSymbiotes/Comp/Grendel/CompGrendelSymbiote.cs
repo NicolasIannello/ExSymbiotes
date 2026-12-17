@@ -11,12 +11,14 @@ namespace ExSymbiotes
     {
       public bool flying = false;
       public List<IntVec3> cocoons = new List<IntVec3>();
+      public Quest quest;
       
       public override void PostExposeData()
       {
         base.PostExposeData();
         Scribe_Values.Look<bool>(ref flying, "flying");
         Scribe_Collections.Look<IntVec3>(ref cocoons, "cocoons", LookMode.Value);
+        Scribe_References.Look(ref this.quest, "quest");
         if (Scribe.mode != LoadSaveMode.PostLoadInit || this.cocoons != null)
           return;
         cocoons = new List<IntVec3>();
@@ -55,6 +57,12 @@ namespace ExSymbiotes
                 cocoon.Explode((Pawn)this.parent);
           }
         }
+      }
+
+      public override void Notify_Killed(Map prevMap, DamageInfo? dinfo = null)
+      {
+        base.Notify_Killed(prevMap, dinfo);
+        if(quest != null) this.quest.End(QuestEndOutcome.Success);
       }
     }
 }
