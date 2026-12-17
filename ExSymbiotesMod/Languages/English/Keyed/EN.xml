@@ -67,6 +67,7 @@
 
     <ExSymbiotes.SpaceGrendelLetter>Symbiotic asteroid</ExSymbiotes.SpaceGrendelLetter>
     <ExSymbiotes.SpaceGrendelText>A symbiotic asteroid that was towed into orbit around the planet by an unknow force.Will periodically launch symbiotic pods until deal with or until the asteroid leaves orbit.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</ExSymbiotes.SpaceGrendelText>
+    <ExSymbiotes.TileGrendelText>A symbiotic asteroid that has crashed into the planet.Will periodically launch symbiotic pods until deal with or until the asteroid leaves orbit.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</ExSymbiotes.TileGrendelText>
     <ExSymbiotes.LabelSymbioteCocoon>Grendel scream.</ExSymbiotes.LabelSymbioteCocoon>
     <ExSymbiotes.TextSymbioteCocoon>The grendel symbiote scream made the symbiotic cocoons burst, more symbiote join the battle.</ExSymbiotes.TextSymbioteCocoon>
 

@@ -47,7 +47,7 @@ namespace ExSymbiotes
       quest.Delay(delayTicks, (Action)(() => QuestGen_End.End(quest, QuestEndOutcome.Fail)));
       quest.End(QuestEndOutcome.Success, inSignal: inSignal2);
       Find.LetterStack.ReceiveLetter("ExSymbiotes.SpaceGrendelLetter".Translate(),
-        "ExSymbiotes.SpaceGrendelText".Translate(), LetterDefOf.ThreatBig, null, null, quest);
+        "ExSymbiotes.TileGrendelText".Translate(), LetterDefOf.ThreatBig, null, null, quest);
     }
 
     private bool TryFindSiteTile(out PlanetTile tile, bool exitOnFirstTileFound = false)
