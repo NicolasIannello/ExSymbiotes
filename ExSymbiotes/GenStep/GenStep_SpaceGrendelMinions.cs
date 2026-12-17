@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI.Group;
@@ -15,9 +14,6 @@ namespace ExSymbiotes
 
     public override void Generate(Map map, GenStepParams parms)
     {
-      if (!ModsConfig.OdysseyActive)
-        return;
-      
       cocoons.Clear();
       List<IntVec3> caves = MapGenerator.GetVar<List<IntVec3>>("ExSymbiotes_caves");
       
@@ -39,8 +35,7 @@ namespace ExSymbiotes
         {
           List<Thing> things = cell.GetThingList(map);
           for (int j = things.Count - 1; j >= 0; j--) 
-            if(things[j].def == ExSymbiotesDefOf.ExSymbiotes_SymbioticWall) 
-              things[j].DeSpawn();
+            things[j].DeSpawn();
         }
         
         if(spot.Walkable(map))

@@ -19,12 +19,10 @@ namespace ExSymbiotes
 
     public override void Generate(Map map, GenStepParams parms)
     {
-      if (!ModsConfig.OdysseyActive)
-        return;
       this.GenerateAsteroidElevation(map, parms);
       this.GenerateCaveElevation(map, parms);
       GenStep_SpaceGrendel.SpawnAsteroid(map);
-      map.OrbitalDebris = ExSymbiotesDefOf.ExSymbiotes_OrbitalDebris;
+      if (ModsConfig.OdysseyActive && map.Tile.LayerDef != PlanetLayerDefOf.Surface) map.OrbitalDebris = ExSymbiotesDefOf.ExSymbiotes_OrbitalDebris;
     }
 
     private static void SpawnAsteroid(Map map)
@@ -43,17 +41,20 @@ namespace ExSymbiotes
             map.roofGrid.SetRoof(allCell, RoofDefOf.RoofRockThin);
         }
 
-        HashSet<IntVec3> mainIsland = new HashSet<IntVec3>();
-        map.floodFiller.FloodFill(map.Center, (Predicate<IntVec3>)(x => x.GetTerrain(map) != TerrainDefOf.Space),
-          (Action<IntVec3>)(x => mainIsland.Add(x)));
-        foreach (IntVec3 allCell in map.AllCells)
+        if (ModsConfig.OdysseyActive && map.Tile.LayerDef != PlanetLayerDefOf.Surface)
         {
-          if (!mainIsland.Contains(allCell))
+          HashSet<IntVec3> mainIsland = new HashSet<IntVec3>();
+          map.floodFiller.FloodFill(map.Center, (Predicate<IntVec3>)(x => x.GetTerrain(map) != TerrainDefOf.Space),
+            (Action<IntVec3>)(x => mainIsland.Add(x)));
+          foreach (IntVec3 allCell in map.AllCells)
           {
-            map.terrainGrid.SetTerrain(allCell, TerrainDefOf.Space);
-            map.roofGrid.SetRoof(allCell, (RoofDef)null);
-            foreach (Thing thing in allCell.GetThingList(map).ToList<Thing>())
-              thing.DeSpawn();
+            if (!mainIsland.Contains(allCell))
+            {
+              map.terrainGrid.SetTerrain(allCell, TerrainDefOf.Space);
+              map.roofGrid.SetRoof(allCell, (RoofDef)null);
+              foreach (Thing thing in allCell.GetThingList(map).ToList<Thing>())
+                thing.DeSpawn();
+            }
           }
         }
       }

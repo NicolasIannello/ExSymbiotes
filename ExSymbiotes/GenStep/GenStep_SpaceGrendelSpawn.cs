@@ -10,9 +10,6 @@ namespace ExSymbiotes
 
     public override void Generate(Map map, GenStepParams parms)
     {
-      if (!ModsConfig.OdysseyActive)
-        return;
-
       foreach (IntVec3 cell in GenRadial.RadialCellsAround(map.Center, 30, true))
       {
         List<Thing> things = cell.GetThingList(map);
