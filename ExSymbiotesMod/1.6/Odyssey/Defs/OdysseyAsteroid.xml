@@ -30,24 +30,6 @@
         </genSteps>
     </MapGeneratorDef>
 
-    <GenStepDef>
-        <defName>ExSymbiotes_SpaceGrendelAsteroid</defName>
-        <order>200</order>
-        <genStep Class="ExSymbiotes.GenStep_SpaceGrendel"/>
-    </GenStepDef>
-
-    <GenStepDef>
-        <defName>ExSymbiotes_SpaceGrendelMinions</defName>
-        <order>300</order>
-        <genStep Class="ExSymbiotes.GenStep_SpaceGrendelMinion"/>
-    </GenStepDef>
-    
-    <GenStepDef>
-        <defName>ExSymbiotes_SpaceGrendelSpawn</defName>
-        <order>300</order>
-        <genStep Class="ExSymbiotes.GenStep_SpaceGrendelSpawn"/>
-    </GenStepDef>
-
     <OrbitalDebrisDef>
         <defName>ExSymbiotes_OrbitalDebris</defName>
         <graphics>
