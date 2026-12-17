@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <SitePartDef Name="DistressCallBase">
+        <defName>ExSymbiotes_SpaceGrendelTile</defName>
+        <label>symbiotic asteroid</label>
+        <description>A symbiotic asteroid that was towed into orbit around the planet by an unknow force.Will periodically launch symbiotic pods until deal with or until the asteroid leaves orbit.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</description>
+        <siteTexture>Things/WorldObjects/ExSymbiotes_SymbioticAsteroid</siteTexture>
+        <expandingIconTexture>Things/WorldObjects/ExSymbiotes_SymbioticAsteroid</expandingIconTexture>
+        <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+        <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+        <considerEnteringAsAttack>false</considerEnteringAsAttack>
+        <gravShipsCanLandOn>true</gravShipsCanLandOn>
+        <selectionWeight>1</selectionWeight>
+        <tags>
+            <li>ExSymbiotes_GrendelTile</li>
+        </tags>
+    </SitePartDef>
+
+    <GenStepDef>
+        <defName>ExSymbiotes_SpaceGrendelAsteroid</defName>
+        <linkWithSite>ExSymbiotes_SpaceGrendelTile</linkWithSite>
+        <order>1151</order>
+        <genStep Class="ExSymbiotes.GenStep_SpaceGrendel"/>
+    </GenStepDef>
+    
+    <GenStepDef>
+        <defName>ExSymbiotes_SpaceGrendelMinions</defName>
+        <linkWithSite>ExSymbiotes_SpaceGrendelTile</linkWithSite>
+        <order>1152</order>
+        <genStep Class="ExSymbiotes.GenStep_SpaceGrendelMinion"/>
+    </GenStepDef>
+
+    <GenStepDef>
+        <defName>ExSymbiotes_SpaceGrendelSpawn</defName>
+        <linkWithSite>ExSymbiotes_SpaceGrendelTile</linkWithSite>
+        <order>1153</order>
+        <genStep Class="ExSymbiotes.GenStep_SpaceGrendelSpawn"/>
+    </GenStepDef>
+</Defs>
