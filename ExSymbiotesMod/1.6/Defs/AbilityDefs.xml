@@ -479,7 +479,7 @@
     </AbilityDef>
     
 <!--        GRENDEL         -->
-    <AbilityDef>
+    <AbilityDef Name="ExSymbiotes_GrendelLeap">
         <defName>ExSymbiotes_GrendelLeap</defName>
         <label>grendel leap</label>
         <description>Jump to a position stunning everyone and dealing damage.</description>
@@ -509,7 +509,7 @@
         </comps>
     </AbilityDef>
     
-    <AbilityDef>
+    <AbilityDef Name="ExSymbiotes_GrendelStun">
         <defName>ExSymbiotes_GrendelStun</defName>
         <label>grendel stun</label>
         <description>The symbiote lashes tendrils outwards stunning everything.</description>
@@ -538,7 +538,7 @@
         </comps>
     </AbilityDef>
 
-    <AbilityDef>
+    <AbilityDef Name="ExSymbiotes_GrendelBurner">
         <defName>ExSymbiotes_GrendelBurner</defName>
         <label>grendel burner</label>
         <description>grendel fire spew.</description>
