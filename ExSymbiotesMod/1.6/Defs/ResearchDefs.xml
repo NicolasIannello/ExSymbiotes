@@ -92,6 +92,20 @@
         </prerequisites>
         <knowledgeCost>25</knowledgeCost>
         <knowledgeCategory>Advanced</knowledgeCategory>
+        <researchViewX>3.00</researchViewX>
+        <researchViewY>0.85</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <defName>ExSymbiotes_SymbioteDragonResearch</defName>
+        <label>symbiote dragon</label>
+        <description>Perform a psychic ritual which transform a symbiote core into a symbiote dragon.</description>
+        <tab>ExSymbiotes_Tab</tab>
+        <prerequisites>
+            <li>ExSymbiotes_GrendelAsteroidResearch</li>
+        </prerequisites>
+        <knowledgeCost>20</knowledgeCost>
+        <knowledgeCategory>Advanced</knowledgeCategory>
         <researchViewX>4.00</researchViewX>
         <researchViewY>0.85</researchViewY>
     </ResearchProjectDef>
