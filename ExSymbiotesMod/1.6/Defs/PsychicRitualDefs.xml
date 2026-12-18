@@ -139,7 +139,7 @@
         <label>summon symbiote dragon</label>
         <description>Perform a psychic ritual which transform a symbiote core into a symbiote dragon.</description>
         <iconPath>UI/ExSymbiotesSummonSymbioteDragon</iconPath>
-        <researchPrerequisite>ExSymbiotes_GrendelAsteroidResearch</researchPrerequisite>
+        <researchPrerequisite>ExSymbiotes_SymbioteDragonResearch</researchPrerequisite>
         <outcomeDescription>Perform a psychic ritual which transform a symbiote core into a symbiote dragon.</outcomeDescription>
         <hoursUntilOutcome>2</hoursUntilOutcome>
         <castableOnPocketMaps>false</castableOnPocketMaps>
