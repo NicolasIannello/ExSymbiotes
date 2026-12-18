@@ -6,6 +6,11 @@ namespace ExSymbiotes
 {
     public class CompAbilityEffect_SymbiosisLeap : CompAbilityEffect, ICompAbilityEffectOnJumpCompleted
     {
+        public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            return target.Pawn.def != ExSymbiotesDefOf.ExSymbiotes_SymbioteDragonAnimal && base.CanApplyOn(target, dest);
+        }
+        
         public void OnJumpCompleted(IntVec3 origin, LocalTargetInfo target)
         {
             CompSymbiote comp;
@@ -25,7 +30,10 @@ namespace ExSymbiotes
 
         private static bool Check(Pawn pawn)
         {
-            if(pawn==null || pawn.def==ExSymbiotesDefOf.ExSymbiotes_Symbiote || pawn.def==ExSymbiotesDefOf.ExSymbiotes_SymbioteRed) return false;
+            if(pawn==null || pawn.def==ExSymbiotesDefOf.ExSymbiotes_Symbiote || 
+               pawn.def==ExSymbiotesDefOf.ExSymbiotes_SymbioteRed ||
+               pawn.def==ExSymbiotesDefOf.ExSymbiotes_SymbioteDragonAnimal) 
+                return false;
 
             Hediff hediff = SymbioteUtility.HasSymbiosis(pawn);
             if(hediff==null) return true;

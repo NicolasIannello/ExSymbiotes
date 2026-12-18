@@ -10,7 +10,9 @@ namespace ExSymbiotes
         {
             bool isSymbiote = (target.Pawn.def == ExSymbiotesDefOf.ExSymbiotes_Symbiote || 
                                target.Pawn.def == ExSymbiotesDefOf.ExSymbiotes_SymbioteRed || 
-                               target.Pawn.def == ExSymbiotesDefOf.ExSymbiotes_SymbioteGrendel);
+                               target.Pawn.def == ExSymbiotesDefOf.ExSymbiotes_SymbioteGrendel ||
+                               target.Pawn.def == ExSymbiotesDefOf.ExSymbiotes_SymbioteDragon ||
+                               target.Pawn.def == ExSymbiotesDefOf.ExSymbiotes_SymbioteDragonAnimal);
             bool hasSymbiosis = SymbioteUtility.HasSymbiosis(target.Pawn) != null;
             
             if(isSymbiote)
