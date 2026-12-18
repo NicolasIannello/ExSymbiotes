@@ -7,7 +7,7 @@ namespace ExSymbiotes
     {
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            return Current.Game.entityCodex.DiscoveredCount(ExSymbiotesDefOf.Advanced)>14;
+            return Current.Game.entityCodex.DiscoveredCount(ExSymbiotesDefOf.Advanced)>=ExSymbiotesMod.GrendelResearch;
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)

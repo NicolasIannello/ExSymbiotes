@@ -5,6 +5,7 @@
     <ExSymbiotes.SymbiosisSettingDrafted>Drafted</ExSymbiotes.SymbiosisSettingDrafted>
     <ExSymbiotes.SymbiosisSettingNever>Never</ExSymbiotes.SymbiosisSettingNever>
     <ExSymbiotes.HairSetting>Show hair:</ExSymbiotes.HairSetting>
+    <ExSymbiotes.GrendelSetting>After how many advanced discovered entities does the grendel event start to appear: (REQUIRES RESTART)</ExSymbiotes.GrendelSetting>
 
     <ExSymbiotes.MessageHeartAttack>The symbiote mass is convulsing!</ExSymbiotes.MessageHeartAttack>
     <ExSymbiotes.MessageRedMass>The symbiote mass is mutating!</ExSymbiotes.MessageRedMass>

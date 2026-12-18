@@ -16,6 +16,7 @@ namespace ExSymbiotes
         public static ExSymbiotesMod Instance;
         public static Harmony Harmony;
         public ExSymbiotesSettings Settings;
+        private string buffGrendelResearch;
         
         public ExSymbiotesMod(ModContentPack content) : base(content)
         {
@@ -27,6 +28,7 @@ namespace ExSymbiotes
 
         public static SymbiosisVisual Visual => Instance.Settings.Visual;
         public static bool Hair => Instance.Settings.Hair;
+        public static int GrendelResearch => Instance.Settings.GrendelResearch;
 
         public override string SettingsCategory() => "ExSymbiotes";
 
@@ -49,6 +51,10 @@ namespace ExSymbiotes
             listing.Gap();
             
             listing.CheckboxLabeled("ExSymbiotes.HairSetting".Translate(), ref Settings.Hair);
+            listing.Gap();
+
+            listing.Label("ExSymbiotes.GrendelSetting".Translate());
+            listing.IntEntry(ref Settings.GrendelResearch, ref buffGrendelResearch, 1, 5);
 
             listing.End();
         }
@@ -58,12 +64,14 @@ namespace ExSymbiotes
     {
         public SymbiosisVisual Visual = SymbiosisVisual.Drafted;
         public bool Hair = true;
+        public int  GrendelResearch= 14;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref Visual, nameof(Visual), SymbiosisVisual.Drafted);
             Scribe_Values.Look(ref Hair, nameof(Hair), true);
+            Scribe_Values.Look(ref GrendelResearch, nameof(GrendelResearch), 14);
         }
     }
     
