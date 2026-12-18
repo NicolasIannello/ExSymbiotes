@@ -89,7 +89,7 @@ namespace ExSymbiotes
       BoolGrid visited = new BoolGrid(map);
       List<IntVec3> group = new List<IntVec3>();
       MapGenCavesUtility.CaveGenParms parms1 = MapGenCavesUtility.CaveGenParms.Default;
-      parms1.widthOffsetPerCell = 0.005f;
+      parms1.widthOffsetPerCell = (ModsConfig.OdysseyActive && map.Tile.LayerDef != PlanetLayerDefOf.Surface) ? 0.005f : 0.015f;
       parms1.minTunnelWidth = 2f;
       parms1.branchChance = 0.5f;
       parms1.maxOpenTunnelsPerRockGroup = 25;
