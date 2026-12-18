@@ -124,7 +124,7 @@ namespace ExSymbiotes
         public static PawnKindDef ExSymbiotes_GrendelSymbiote_PawnKind;
         public static PawnKindDef ExSymbiotes_Symbiote_PawnKind;
         public static PawnKindDef ExSymbiotes_Symbiote_PawnKindRed;
-        public static PawnKindDef ExSymbiotes_SymbioteDragon_PawnKind;
+        public static PawnKindDef ExSymbiotes_SymbioteDragonAnimal_PawnKind;
         [MayRequireOdyssey]
         public static QuestScriptDef ExSymbiotes_GrendelAsteroid;
         public static QuestScriptDef ExSymbiotes_GrendelTile;
@@ -157,6 +157,8 @@ namespace ExSymbiotes
         public static ThingDef ExSymbiotes_StrangeAsteroidRed;
         public static ThingDef ExSymbiotes_StrangeAsteroidIncoming;
         public static ThingDef ExSymbiotes_WhiteGrendel;
+        public static ThingDef ExSymbiotes_SymbioteDragon;
+        public static ThingDef ExSymbiotes_SymbioteDragonAnimal;
         public static ThoughtDef ExSymbiotes_SymbioteControlledAfter;
         public static ThoughtDef ExSymbiotes_BondedSymbioteLost;
         public static ThoughtDef ExSymbiotes_BondedSymbioteSacrifice;

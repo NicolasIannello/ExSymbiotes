@@ -28,7 +28,7 @@ namespace ExSymbiotes
 
         private void ApplyOutcome(PsychicRitual psychicRitual, Pawn invoker)
         {
-            Pawn dragon = PawnGenerator.GeneratePawn(ExSymbiotesDefOf.ExSymbiotes_SymbioteDragon_PawnKind, Faction.OfPlayerSilentFail);
+            Pawn dragon = PawnGenerator.GeneratePawn(ExSymbiotesDefOf.ExSymbiotes_SymbioteDragonAnimal_PawnKind, Faction.OfPlayerSilentFail);
             GenSpawn.Spawn(dragon, invoker.Position + new IntVec3(-3,0,0), invoker.MapHeld);
         }
 
