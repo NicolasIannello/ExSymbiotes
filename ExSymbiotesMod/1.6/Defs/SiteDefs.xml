@@ -1,38 +1,48 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    <SitePartDef Name="DistressCallBase">
-        <defName>ExSymbiotes_SpaceGrendelTile</defName>
-        <label>symbiotic asteroid</label>
-        <description>A symbiotic asteroid that was towed into orbit around the planet by an unknow force.Will periodically launch symbiotic pods until deal with or until the asteroid leaves orbit.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</description>
-        <siteTexture>Things/WorldObjects/ExSymbiotes_SymbioticAsteroid</siteTexture>
+    <WorldObjectDef ParentName="StaticWorldObjectBase">
+        <defName>ExSymbiotes_TileGrendelAsteroid</defName>
+        <worldObjectClass>ExSymbiotes.TileGrendelMapParent</worldObjectClass>
+        <label>symbiotic asteroid</label> <!-- hidden -->
+        <description>A symbiotic asteroid that has crashed into the planet.Will periodically launch symbiotic pods until deal with or until the asteroid leaves orbit.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</description>
         <expandingIconTexture>Things/WorldObjects/ExSymbiotes_SymbioticAsteroid</expandingIconTexture>
-        <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
-        <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
-        <considerEnteringAsAttack>false</considerEnteringAsAttack>
-        <gravShipsCanLandOn>true</gravShipsCanLandOn>
-        <selectionWeight>1</selectionWeight>
-        <tags>
-            <li>ExSymbiotes_GrendelTile</li>
-        </tags>
-    </SitePartDef>
+        <overrideMapSize>(250,1,250)</overrideMapSize>
+        <mapGenerator>ExSymbiotes_TileGrendelAsteroid</mapGenerator>
+        <canBePlayerHome>false</canBePlayerHome>
+        <treatAsPlayerHome>false</treatAsPlayerHome>
+        <canResizeToGravship>true</canResizeToGravship>
+        <fullyExpandedInSpace>true</fullyExpandedInSpace>
+        <expandingIcon>true</expandingIcon>
+        <expandingIconPriority>10</expandingIconPriority>
+    </WorldObjectDef>
+
+    <MapGeneratorDef ParentName="MapCommonBase">
+        <defName>ExSymbiotes_TileGrendelAsteroid</defName>
+        <label>symbiotic asteroid</label>
+        <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+        <disableCallAid>true</disableCallAid>
+        <disableMapClippers>true</disableMapClippers>
+        <genSteps>
+            <li>ExSymbiotes_SpaceGrendelAsteroid</li>
+            <li>ExSymbiotes_SpaceGrendelMinions</li>
+            <li>ExSymbiotes_SpaceGrendelSpawn</li>
+        </genSteps>
+    </MapGeneratorDef>
 
     <GenStepDef>
         <defName>ExSymbiotes_SpaceGrendelAsteroid</defName>
-        <linkWithSite>ExSymbiotes_SpaceGrendelTile</linkWithSite>
         <order>1151</order>
         <genStep Class="ExSymbiotes.GenStep_SpaceGrendel"/>
     </GenStepDef>
     
     <GenStepDef>
         <defName>ExSymbiotes_SpaceGrendelMinions</defName>
-        <linkWithSite>ExSymbiotes_SpaceGrendelTile</linkWithSite>
         <order>1152</order>
         <genStep Class="ExSymbiotes.GenStep_SpaceGrendelMinion"/>
     </GenStepDef>
 
     <GenStepDef>
         <defName>ExSymbiotes_SpaceGrendelSpawn</defName>
-        <linkWithSite>ExSymbiotes_SpaceGrendelTile</linkWithSite>
         <order>1153</order>
         <genStep Class="ExSymbiotes.GenStep_SpaceGrendelSpawn"/>
     </GenStepDef>

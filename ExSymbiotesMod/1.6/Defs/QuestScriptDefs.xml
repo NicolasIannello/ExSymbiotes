@@ -42,7 +42,9 @@
         <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
         <root Class="QuestNode_Sequence">
             <nodes>
-                <li Class="ExSymbiotes.QuestNode_Root_TileGrendel"/>
+                <li Class="ExSymbiotes.QuestNode_Root_TileGrendel">
+                    <worldObjectDef>ExSymbiotes_TileGrendelAsteroid</worldObjectDef>
+                </li>
 
                 <li Class="QuestNode_Delay">
                     <delayTicks>$delayTicks1</delayTicks>

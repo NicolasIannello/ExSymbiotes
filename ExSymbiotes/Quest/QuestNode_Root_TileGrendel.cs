@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -28,24 +26,18 @@ namespace ExSymbiotes
       Slate slate = RimWorld.QuestGen.QuestGen.slate;
       PlanetTile tile;
       this.TryFindSiteTile(out tile);
-      Site site = QuestGen_Sites.GenerateSite((IEnumerable<SitePartDefWithParams>)new SitePartDefWithParams[1]
-      {
-        new SitePartDefWithParams(
-          DefDatabase<SitePartDef>.AllDefs
-            .Where<SitePartDef>((Func<SitePartDef, bool>)(def =>
-              def.tags != null && def.tags.Contains("ExSymbiotes_GrendelTile")))
-            .RandomElementByWeight<SitePartDef>((Func<SitePartDef, float>)(sp => sp.selectionWeight)),
-          new SitePartParams())
-      }, tile, Find.FactionManager.FirstFactionOfDef(ExSymbiotesDefOf.ExSymbiotes_Symbiotes));
-      quest.SpawnWorldObject((WorldObject)site);
-      slate.Set<Site>("site", site);
+      TileGrendelMapParent site = (TileGrendelMapParent)WorldObjectMaker.MakeWorldObject(this.worldObjectDef);
+      site.Tile = tile;
+      slate.Set<TileGrendelMapParent>("worldObject", site);
       slate.Set("delayTicks1", Rand.RangeInclusive(4, 7) * 60000);
       slate.Set("delayTicks2", Rand.RangeInclusive(3, 7) * 60000);
-      string inSignal2 = QuestGenUtility.HardcodedSignalWithQuestID("site.MapRemoved");
+      quest.SpawnWorldObject((WorldObject)site);
+      string inSignal2 = QuestGenUtility.HardcodedSignalWithQuestID("worldObject.MapRemoved");
       int delayTicks = QuestNode_Root_TileGrendel.TimeoutDays.RandomInRange * 60000;
       quest.WorldObjectTimeout((WorldObject)site, delayTicks);
       quest.Delay(delayTicks, (Action)(() => QuestGen_End.End(quest, QuestEndOutcome.Fail)));
       quest.End(QuestEndOutcome.Success, inSignal: inSignal2);
+      site.quest = quest;
       Find.LetterStack.ReceiveLetter("ExSymbiotes.SpaceGrendelLetter".Translate(),
         "ExSymbiotes.TileGrendelText".Translate(), LetterDefOf.ThreatBig, null, null, quest);
     }
