@@ -257,6 +257,96 @@
 			<ExSymbiotes_SymbioticTissue>50~100</ExSymbiotes_SymbioticTissue>
 		</killedLeavingsRanges>
 	</ThingDef>
+
+	<ThingDef ParentName="ExSymbiotes_BaseSymbiote">
+		<defName>ExSymbiotes_SymbioteDragon</defName>
+		<label>symbiote dragon</label>
+		<description>Inorganic, amorphous, symbiotic extraterrestrials with the form of a dragon.</description>
+		<statBases>
+			<MoveSpeed>5</MoveSpeed>
+			<MinimumContainmentStrength>100</MinimumContainmentStrength>
+			<ToxicResistance>1</ToxicResistance>
+			<PsychicSensitivity>0</PsychicSensitivity>
+			<StaggerDurationFactor>0.2</StaggerDurationFactor>
+			<IncomingDamageFactor>0.65</IncomingDamageFactor>
+			<EMPResistance>0.6</EMPResistance>
+			<Wildness>0.5</Wildness>
+		</statBases>
+		<race>
+			<body>QuadrupedAnimalWithClawsTailAndJowl</body>
+			<thinkTreeMain>Animal</thinkTreeMain>
+			<thinkTreeConstant>AnimalConstant</thinkTreeConstant>
+			<renderTree>ExSymbiotes_GrendelSymbiote_PawnRenderTree</renderTree>
+			<baseBodySize>4.00</baseBodySize>
+			<baseHealthScale>30</baseHealthScale>
+			<canFlyInVacuum>true</canFlyInVacuum>
+			<fleshType>Normal</fleshType>
+			<intelligence>Animal</intelligence>
+			<foodType>Meat</foodType>
+			<trainability>Advanced</trainability>
+			<gestationPeriodDays>150</gestationPeriodDays>
+			<packAnimal>true</packAnimal>
+			<specialTrainables>
+				<li MayRequire="Ludeon.RimWorld.Odyssey">AttackTarget</li>
+				<li MayRequire="Ludeon.RimWorld.Odyssey">ExSymbiotes_GrendelLeapTrainable</li>
+				<li MayRequire="Ludeon.RimWorld.Odyssey">ExSymbiotes_GrendelStunTrainable</li>
+				<li MayRequire="Ludeon.RimWorld.Odyssey">ExSymbiotes_GrendelBurnerTrainable</li>
+			</specialTrainables>
+			<lifeStageAges>
+				<li>
+					<def>EntityFullyFormed</def>
+					<soundWounded>Pawn_Fleshbeast_Trispike_Wounded</soundWounded>
+					<soundDeath>Pawn_Fleshbeast_Trispike_Death</soundDeath>
+					<soundCall>Pawn_Fleshbeast_Trispike_Call</soundCall>
+				</li>
+			</lifeStageAges>
+		</race>
+		<uiIconPath>Things/Pawn/Grendel/GrendelSymbiote</uiIconPath>
+		<comps Inherit="False">
+			<li>
+				<compClass>CompAttachBase</compClass>
+			</li>
+			<li Class="ExSymbiotes.CompProperties_GrendelSymbiote"/>
+		</comps>
+		<tools Inherit="False">
+			<li>
+				<label>teeth</label>
+				<capacities>
+					<li>Bite</li>
+				</capacities>
+				<power>30</power>
+				<armorPenetration>0.5</armorPenetration>
+				<cooldownTime>2</cooldownTime>
+				<linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+			</li>
+			<li>
+				<label>claws</label>
+				<capacities>
+					<li>Scratch</li>
+				</capacities>
+				<power>25</power>
+				<armorPenetration>0.3</armorPenetration>
+				<cooldownTime>1</cooldownTime>
+				<linkedBodyPartsGroup>FrontRightClaws</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+			</li>
+			<li>
+				<label>tail</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>15</power>
+				<armorPenetration>0.1</armorPenetration>
+				<cooldownTime>3</cooldownTime>
+			</li>
+		</tools>
+		<killedLeavingsRanges>
+			<Shard>1~2</Shard>
+			<ExSymbiotes_SymbioticTissue>25~50</ExSymbiotes_SymbioticTissue>
+			<ExSymbiotes_SymbioticCore>0~1</ExSymbiotes_SymbioticCore>
+		</killedLeavingsRanges>
+	</ThingDef>
 	
 	<PawnKindDef Name="ExSymbiotes_Symbiote_PawnKindBase" Abstract="True">
 		<defaultFactionDef>ExSymbiotes_Symbiotes</defaultFactionDef>
@@ -352,6 +442,41 @@
 		<startingHediffs>
 			<li>
 				<def>ExSymbiotes_GrendelRegeneration</def>
+			</li>
+		</startingHediffs>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="ExSymbiotes_Symbiote_PawnKindBase">
+		<defName>ExSymbiotes_SymbioteDragon_PawnKind</defName>
+		<label>symbiote dragon</label>
+		<race>ExSymbiotes_SymbioteDragon</race>
+		<overrideDeathOnDownedChance>1</overrideDeathOnDownedChance>
+		<immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+		<abilities>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">ExSymbiotes_GrendelLeapTrainable</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">ExSymbiotes_GrendelStunTrainable</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">ExSymbiotes_GrendelBurnerTrainable</li>
+		</abilities>
+		<combatPower>600</combatPower>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Grendel/GrendelSymbiote</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>5.5</drawSize>
+					<drawOffset>(0, 0, 0.1)</drawOffset>
+				</bodyGraphicData>
+				<silhouetteGraphicData>
+					<texPath>Things/Pawn/Grendel/GrendelSymbiote_Silhouette</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>2</drawSize>
+				</silhouetteGraphicData>
+			</li>
+		</lifeStages>
+		<startingHediffs>
+			<li>
+				<def>Regeneration</def>
+				<severity>1</severity>
 			</li>
 		</startingHediffs>
 	</PawnKindDef>
