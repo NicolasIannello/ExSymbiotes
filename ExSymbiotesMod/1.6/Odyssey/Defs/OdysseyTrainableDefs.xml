@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <AbilityDef ParentName="ExSymbiotes_GrendelLeap">
+        <defName>ExSymbiotes_GrendelLeapTrainable</defName>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+        <comps>
+            <li Class="CompProperties_AbilityRequiresTrainable">
+                <trainableDef>ExSymbiotes_GrendelLeapTrainable</trainableDef>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="ExSymbiotes_GrendelStun">
+        <defName>ExSymbiotes_GrendelStunTrainable</defName>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+        <comps>
+            <li Class="CompProperties_AbilityRequiresTrainable">
+                <trainableDef>ExSymbiotes_GrendelStunTrainable</trainableDef>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="ExSymbiotes_GrendelBurner">
+        <defName>ExSymbiotes_GrendelBurnerTrainable</defName>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+        <comps>
+            <li Class="CompProperties_AbilityRequiresTrainable">
+                <trainableDef>ExSymbiotes_GrendelBurnerTrainable</trainableDef>
+            </li>
+        </comps>
+    </AbilityDef>
+    
+    <TrainableDef>
+        <defName>ExSymbiotes_GrendelLeapTrainable</defName>
+        <label>grendel leap</label>
+        <description>Jump to a position stunning everyone and dealing damage.</description>
+        <listPriority>0</listPriority>
+        <difficulty>200</difficulty>
+        <steps>2</steps>
+        <specialTrainable>true</specialTrainable>
+        <enablesAbility>ExSymbiotes_GrendelLeap</enablesAbility>
+    </TrainableDef>
+    
+    <TrainableDef>
+        <defName>ExSymbiotes_GrendelStunTrainable</defName>
+        <label>grendel stun</label>
+        <description>The symbiote lashes tendrils outwards stunning everything.</description>
+        <listPriority>0</listPriority>
+        <difficulty>200</difficulty>
+        <steps>2</steps>
+        <specialTrainable>true</specialTrainable>
+        <enablesAbility>ExSymbiotes_GrendelStun</enablesAbility>
+    </TrainableDef>
+
+    <TrainableDef>
+        <defName>ExSymbiotes_GrendelBurnerTrainable</defName>
+        <label>grendel burner</label>
+        <description>grendel fire spew.</description>
+        <listPriority>0</listPriority>
+        <difficulty>200</difficulty>
+        <steps>2</steps>
+        <specialTrainable>true</specialTrainable>
+        <enablesAbility>ExSymbiotes_GrendelBurner</enablesAbility>
+    </TrainableDef>
+</Defs>
