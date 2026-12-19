@@ -437,7 +437,6 @@
 		<defName>ExSymbiotes_SymbioteDragon_PawnKind</defName>
 		<label>symbiote dragon</label>
 		<race>ExSymbiotes_SymbioteDragon</race>
-		<isBoss>false</isBoss>
 		<combatPower>600</combatPower>
 		<lifeStages Inherit="False">
 			<li>
