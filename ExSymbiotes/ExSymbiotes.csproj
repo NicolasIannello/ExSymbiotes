@@ -195,6 +195,7 @@
 <!--    <Compile Include="Job\JobDriver_SymbioteDigest.cs" />-->
 <!--    <Compile Include="Job\JobDriver_SymbioticShield.cs" />-->
 <!--    <Compile Include="Job\JobGiver_FindHost.cs" />-->
+<!--    <Compile Include="Job\JobGiver_GetSymbiosisNutrients.cs" />-->
 <!--    <Compile Include="Job\SymbioteMass\JobDriver_SymbioteSwitchToAttackMode.cs" />-->
 <!--    <Compile Include="Job\SymbioteMass\JobGiver_SymbioteAttackNearbyHumans.cs" />-->
 <!--    <Compile Include="Job\SymbioteMass\LordJob_SymbioteMass.cs" />-->
