@@ -222,7 +222,7 @@
 				<capacities>
 					<li>Bite</li>
 				</capacities>
-				<power>50</power>
+				<power>60</power>
 				<armorPenetration>0.8</armorPenetration>
 				<cooldownTime>2</cooldownTime>
 				<linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
@@ -233,7 +233,7 @@
 				<capacities>
 					<li>Scratch</li>
 				</capacities>
-				<power>40</power>
+				<power>50</power>
 				<armorPenetration>0.6</armorPenetration>
 				<cooldownTime>1</cooldownTime>
 				<linkedBodyPartsGroup>FrontRightClaws</linkedBodyPartsGroup>
@@ -244,7 +244,7 @@
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
-				<power>20</power>
+				<power>50</power>
 				<armorPenetration>0.2</armorPenetration>
 				<cooldownTime>3</cooldownTime>
 			</li>
@@ -277,7 +277,7 @@
 				<capacities>
 					<li>Bite</li>
 				</capacities>
-				<power>30</power>
+				<power>40</power>
 				<armorPenetration>0.5</armorPenetration>
 				<cooldownTime>2</cooldownTime>
 				<linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
@@ -288,7 +288,7 @@
 				<capacities>
 					<li>Scratch</li>
 				</capacities>
-				<power>20</power>
+				<power>30</power>
 				<armorPenetration>0.3</armorPenetration>
 				<cooldownTime>1</cooldownTime>
 				<linkedBodyPartsGroup>FrontRightClaws</linkedBodyPartsGroup>
@@ -299,7 +299,7 @@
 				<capacities>
 					<li>Blunt</li>
 				</capacities>
-				<power>15</power>
+				<power>30</power>
 				<armorPenetration>0.1</armorPenetration>
 				<cooldownTime>3</cooldownTime>
 			</li>
