@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <Operation Class="PatchOperationInsert">
+        <xpath>Defs/ThinkTreeDef[defName="MainColonistBehaviorCore"]/thinkRoot/subNodes/li/subNodes/li[@Class="JobGiver_GetHemogen"]</xpath>
+        <order>Append</order>
+        <value>
+            <li Class="ExSymbiotes.JobGiver_GetSymbiosisNutrients"/>
+        </value>
+    </Operation>
+</Patch>
