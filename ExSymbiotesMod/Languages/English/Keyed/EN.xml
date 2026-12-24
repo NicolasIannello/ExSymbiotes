@@ -16,7 +16,8 @@
     
     <ExSymbiotes.Symbiosis>Symbiosis</ExSymbiotes.Symbiosis>
     <ExSymbiotes.SymbiosisTip>Amount of nutrients in the symbiote. Nutrients are required to use symbiote abilities, consume brains from corpses or eat chocolate to gain nutrients.</ExSymbiotes.SymbiosisTip>
-    <ExSymbiotes.SymbiosisAutoEat>This determines whether the pawn will automatically ingest chocolate or brains from corpses.\n\nAutomatic ingestion is currently {0}.</ExSymbiotes.SymbiosisAutoEat>
+    <ExSymbiotes.SymbiosisAutoEat>This determines whether the pawn will automatically ingest brains from corpses.\n\nAutomatic ingestion is currently {0}.</ExSymbiotes.SymbiosisAutoEat>
+    <ExSymbiotes.SymbiosisAutoEatChocolate>This determines whether the pawn will automatically ingest chocolate.\n\nAutomatic ingestion is currently {0}.</ExSymbiotes.SymbiosisAutoEatChocolate>
     <ExSymbiotes.AbilityDisabledNoSymbiosisHediff>{0_labelShort} is not symbiotic.</ExSymbiotes.AbilityDisabledNoSymbiosisHediff>
     <ExSymbiotes.AbilityDisabledNoSymbiosis>{0_labelShort} does not have enough symbiosis.</ExSymbiotes.AbilityDisabledNoSymbiosis>
     <ExSymbiotes.AbilitySymbiosisCost>Symbiosis cost</ExSymbiotes.AbilitySymbiosisCost>

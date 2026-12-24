@@ -24,6 +24,7 @@ namespace ExSymbiotes
         private InteractionDef[] neutral = {InteractionDefOf.Chitchat, InteractionDefOf.OccultTeaching, InteractionDefOf.CreepyWords, InteractionDefOf.InhumanRambling};
         private InteractionDef[] negative = {InteractionDefOf.Insult, ExSymbiotesDefOf.Slight, InteractionDefOf.DisturbingChat};
         public bool AutoEat = false;
+        public bool AutoEatChocolate = false;
         
         public override void CompPostMake()
         {
@@ -123,6 +124,7 @@ namespace ExSymbiotes
             Scribe_Values.Look<int>(ref this.nameTick, "nameTick");
             Scribe_Values.Look<int>(ref this.talkTick, "talkTick");
             Scribe_Values.Look<bool>(ref this.AutoEat, "AutoEat", false);
+            Scribe_Values.Look<bool>(ref this.AutoEatChocolate, "AutoEatChocolate", false);
         }
 
         private void RollBond()

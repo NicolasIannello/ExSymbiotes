@@ -20,12 +20,12 @@ namespace ExSymbiotes
             HediffComp_Symbiosis comp = SymbioteUtility.HasSymbiosis(pawn, false)?.TryGetComp<HediffComp_Symbiosis>();
             if (comp == null)
                 return (Job)null;
-            if (!comp.AutoEat)
+            if (!comp.AutoEat && !comp.AutoEatChocolate)
                 return (Job)null;
             
             bool search = true;
             int nutrients = comp.EnergyMax - comp.Energy;
-            if (nutrients > 0 && nutrients < 10)
+            if (comp.AutoEatChocolate && nutrients > 0 && nutrients < 10)
             {
                 Thing chocolate = this.GetChocolate(pawn);
                 search = false;
@@ -40,15 +40,17 @@ namespace ExSymbiotes
             }
             if (nutrients > 0)
             {
-                Thing corpse = this.GetCorpse(pawn);
-                if (corpse != null)
-                {
-                    Job job = JobMaker.MakeJob(JobDefOf.Ingest, (LocalTargetInfo)corpse);
-                    job.count = 1;
-                    job.ingestTotalCount = false;
-                    return job;
+                if (comp.AutoEat){
+                    Thing corpse = this.GetCorpse(pawn);
+                    if (corpse != null)
+                    {
+                        Job job = JobMaker.MakeJob(JobDefOf.Ingest, (LocalTargetInfo)corpse);
+                        job.count = 1;
+                        job.ingestTotalCount = false;
+                        return job;
+                    }
                 }
-                if (search)
+                if (comp.AutoEatChocolate && search)
                 {
                     Thing chocolate = this.GetChocolate(pawn);
                     if (chocolate != null)

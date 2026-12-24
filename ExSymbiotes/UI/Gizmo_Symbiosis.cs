@@ -50,6 +50,7 @@ namespace ExSymbiotes
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = prevColor;
             TooltipHandler.TipRegion(rect4, (TipSignal)"ExSymbiotes.SymbiosisTip".Translate());
+            
             Rect autoRect = new Rect(rect3.xMax - 24f, rect3.y, 24f, 24f);
             Widgets.DefIcon(autoRect, (Def)ThingDefOf.Meat_Human);
             GUI.DrawTexture(new Rect(autoRect.center.x, autoRect.y, autoRect.width / 2f, autoRect.height / 2f),
@@ -62,13 +63,34 @@ namespace ExSymbiotes
                 else
                     SoundDefOf.Tick_Low.PlayOneShotOnCamera();
             }
-
             if (Mouse.IsOver(autoRect))
             {
                 Widgets.DrawHighlight(autoRect);
                 string onOff = (shield.AutoEat ? "On" : "Off").Translate().ToString().UncapitalizeFirst();
                 TooltipHandler.TipRegion(autoRect,
                     (Func<string>)(() => "ExSymbiotes.SymbiosisAutoEat".Translate(onOff.Named("ONOFF")).Resolve()),
+                    828267373);
+            }
+
+            Rect autoCRect = new Rect(rect3.xMax - 48f, rect3.y, 24f, 24f);
+            Widgets.DefIcon(autoCRect, (Def)ThingDefOf.Chocolate);
+            GUI.DrawTexture(new Rect(autoCRect.center.x, autoCRect.y, autoCRect.width / 2f, autoCRect.height / 2f),
+                shield.AutoEatChocolate ? (Texture)Widgets.CheckboxOnTex : (Texture)Widgets.CheckboxOffTex);
+            if (Widgets.ButtonInvisible(autoCRect))
+            {
+                shield.AutoEatChocolate = !shield.AutoEatChocolate;
+                if (shield.AutoEatChocolate)
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                else
+                    SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+            }
+
+            if (Mouse.IsOver(autoCRect))
+            {
+                Widgets.DrawHighlight(autoCRect);
+                string onOff = (shield.AutoEatChocolate ? "On" : "Off").Translate().ToString().UncapitalizeFirst();
+                TooltipHandler.TipRegion(autoCRect,
+                    (Func<string>)(() => "ExSymbiotes.SymbiosisAutoEatChocolate".Translate(onOff.Named("ONOFF")).Resolve()),
                     828267373);
             }
             return new GizmoResult(GizmoState.Clear);
