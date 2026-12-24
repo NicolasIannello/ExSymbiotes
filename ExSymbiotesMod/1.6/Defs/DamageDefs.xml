@@ -19,7 +19,7 @@
         <label>symbiote leap crushed</label>
         <workerClass>ExSymbiotes.DamageWorker_SymbioticStunBlack</workerClass>
         <deathMessage>{0} has been crushed to death.</deathMessage>
-        <defaultDamage>50</defaultDamage>
+        <defaultDamage>35</defaultDamage>
         <constantStunDurationTicks>150</constantStunDurationTicks>
     </DamageDef>
 
@@ -28,7 +28,7 @@
         <label>grendel tendrils crushed</label>
         <workerClass>ExSymbiotes.DamageWorker_grendelStun</workerClass>
         <deathMessage>{0} has been crushed to death.</deathMessage>
-        <defaultDamage>30</defaultDamage>
+        <defaultDamage>25</defaultDamage>
         <constantStunDurationTicks>600</constantStunDurationTicks>
     </DamageDef>
     
