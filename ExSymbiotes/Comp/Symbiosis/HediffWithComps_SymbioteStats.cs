@@ -68,7 +68,7 @@ namespace ExSymbiotes
                         stringBuilder.Append($"  - {"TabStats".Translate()}: {stage.capMods[0].offset * 100f:+#;-#}%, x{stage.capMods[0].postFactor.ToStringPercent()}");
                         stringBuilder.AppendLine();
                     }
-                    if (stage.regeneration>0f && stage.showRegenerationStat)
+                    if (stage.regeneration>0f && stage.showRegenerationStat && (this.pawn.RaceProps.IsFlesh || this.pawn.RaceProps.IsAnomalyEntity))
                     {
                         stringBuilder.Append($"  - {"Stat_Hediff_Regeneration_Name".Translate()}: {"Stat_Hediff_Regeneration_Stat".Translate((NamedArgument)$"{stage.regeneration:0}")}");
                         stringBuilder.AppendLine();
