@@ -23,7 +23,8 @@
                 <verbClass>Verb_Shoot</verbClass>
                 <defaultProjectile>ExSymbiotes_TendrilSpine</defaultProjectile>
                 <warmupTime>0</warmupTime>
-                <range>10</range>
+                <range>15</range>
+                <minRange>0</minRange>
                 <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
                 <burstShotCount>4</burstShotCount>
                 <soundCast>Ability_SpineLaunch</soundCast>
@@ -39,7 +40,8 @@
                 <verbClass>Verb_Shoot</verbClass>
                 <defaultProjectile>ExSymbiotes_TendrilSpineBlack</defaultProjectile>
                 <warmupTime>0</warmupTime>
-                <range>20</range>
+                <range>15</range>
+                <minRange>0</minRange>
                 <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
                 <burstShotCount>4</burstShotCount>
                 <soundCast>Ability_SpineLaunch</soundCast>
@@ -198,10 +200,10 @@
         <comps>
             <li Class="ExSymbiotes.CompProperties_WhiteGrendel">
                 <size>7.5</size>
-                <offsetSouth>(0, -0.32, -0.1)</offsetSouth>
+                <offsetSouth>(0, -0.315, -0.1)</offsetSouth>
                 <offsetNorth>(0, -0.315, -0.25)</offsetNorth>
-                <offsetEast>(-0.5, -0.32, -0.3)</offsetEast>
-                <offsetWest>(0.5, -0.32, -0.3)</offsetWest>
+                <offsetEast>(-0.5, -0.315, -0.3)</offsetEast>
+                <offsetWest>(0.5, -0.315, -0.3)</offsetWest>
             </li>
         </comps>
     </ThingDef>
