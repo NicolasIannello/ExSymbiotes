@@ -7,7 +7,8 @@
                 <verbClass>Verb_Shoot</verbClass>
                 <defaultProjectile>ExSymbiotes_Bullet_ChargeLance</defaultProjectile>
                 <warmupTime>0</warmupTime>
-                <range>20</range>
+                <range>30</range>
+                <minRange>0</minRange>
                 <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
                 <burstShotCount>6</burstShotCount>
                 <soundCast>Shot_ChargeRifle</soundCast>
