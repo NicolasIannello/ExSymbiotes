@@ -12,24 +12,24 @@ namespace ExSymbiotes
     private Effecter riseEffecter;
     private Sustainer riseSustainer;
     public float headRotation;
-    private float resurrectTimer = -99999;
+    private HediffComp_Disappears comp;
 
     public override void PostMake()
     {
       base.PostMake();
       this.headRotation = Rand.RangeSeeded(-20f, 20f, this.pawn.thingIDNumber);
-      this.resurrectTimer = Find.TickManager.TicksGame + 120000 - 15;
+      comp = this.TryGetComp<HediffComp_Disappears>();
     }
 
     public override void TickInterval(int delta)
     {
       base.TickInterval(delta);
-      if (Find.TickManager.TicksGame > this.resurrectTimer)
-        this.FinishRising();
+      if(comp == null)
+        comp = this.TryGetComp<HediffComp_Disappears>();
       if (!this.pawn.Spawned)
         return;
-      if (Find.TickManager.TicksGame > this.resurrectTimer - 15)
-        this.riseSustainer?.End();
+      if (comp.ticksToDisappear < 30)
+        this.FinishRising();
       else
       {
         if (this.riseSustainer == null || this.riseSustainer.Ended)
@@ -64,16 +64,12 @@ namespace ExSymbiotes
 
     private void FinishRising(bool stun = true)
     {
-      this.riseSustainer?.End();
       this.pawn.health.RemoveHediff(this);
       if (this.pawn.ParentHolder is Pawn_CarryTracker parentHolder)
       {
         parentHolder.TryDropCarriedThing(parentHolder.pawn.Position, ThingPlaceMode.Near, out Thing _);
         parentHolder.pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
       }
-
-      this.pawn.Drawer.renderer.SetAnimation((AnimationDef)null);
-
       Hediff symbiosis = SymbioteUtility.HasSymbiosis(this.pawn, false);
       ThingDef filth = ThingDefOf.Filth_RevenantBloodPool;
       if (symbiosis.def == ExSymbiotesDefOf.ExSymbiotes_Symbiosis_Red ||
@@ -107,7 +103,6 @@ namespace ExSymbiotes
     public override void ExposeData()
     {
       base.ExposeData();
-      Scribe_Values.Look<float>(ref this.resurrectTimer, "resurrectTimer");
       Scribe_Values.Look<float>(ref this.headRotation, "headRotation");
     }
   }
