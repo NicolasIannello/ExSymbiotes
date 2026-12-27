@@ -121,6 +121,7 @@
 <!--    <Compile Include="Combat\Projectile\SymbioticWhip.cs" />-->
 <!--    <Compile Include="Combat\Verb\Verb_CastAbilityVenomLeap.cs" />-->
 <!--    <Compile Include="Combat\Verb\Verb_SymbioticCannon.cs" />-->
+<!--    <Compile Include="Combat\Verb\Verb_SymbioticTendrils.cs" />-->
 <!--    <Compile Include="Comp\GrendelLeap\CompAbilityEffect_GrendelLeap.cs" />-->
 <!--    <Compile Include="Comp\GrendelLeap\CompProperties_GrendelLeap.cs" />-->
 <!--    <Compile Include="Comp\Grendel\CompGrendelSymbiote.cs" />-->
