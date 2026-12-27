@@ -167,6 +167,7 @@ namespace ExSymbiotes
         public static EntityCategoryDef Advanced;
         public static InteractionDef KindWords;
         public static InteractionDef Slight;
+        public static ManeuverDef Slash;
         
         static ExSymbiotesDefOf()
         {

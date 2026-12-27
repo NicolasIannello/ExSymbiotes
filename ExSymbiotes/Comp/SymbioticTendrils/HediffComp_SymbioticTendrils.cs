@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExSymbiotes.Utils;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -351,6 +352,14 @@ namespace ExSymbiotes
                 Verb verb = allVerbs[index];
                 verb.caster = (Thing) this.Pawn;
                 verb.castCompleteCallback = new Action(this.BurstComplete);
+
+                if (allVerbs[index] is Verb_SymbioticTendrils tendril)
+                {
+                    tendril.maneuver = ExSymbiotesDefOf.Slash;
+                    tendril.tool = GunCompEq.Tools[0];
+                    Color color = SymbioteUtility.HasSymbiosis(this.Pawn, false)?.TryGetComp<HediffComp_Symbiosis>().Props.color ?? Color.black;
+                    tendril.moteColor = color;
+                }
             }
         }
     }

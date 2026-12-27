@@ -241,4 +241,21 @@
             </shaderParameters>
         </graphicData>
     </ThingDef>
+
+    <ThingDef ParentName="MoteBase">
+        <defName>ExSymbiotes_Mote_Slash</defName>
+        <graphicData>
+            <texPath>Things/Mote/ExSymbioteSlash</texPath>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <mote>
+            <fadeInTime>0.04</fadeInTime>
+            <solidTime>0.03</solidTime>
+            <fadeOutTime>0.5</fadeOutTime>
+            <growthRate>-0.7</growthRate>
+            <collide>true</collide>
+            <speedPerTime>-22</speedPerTime>
+            <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+        </mote>
+    </ThingDef>
 </Defs>

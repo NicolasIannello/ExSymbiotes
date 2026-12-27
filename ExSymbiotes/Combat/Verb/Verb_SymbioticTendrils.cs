@@ -11,7 +11,8 @@ namespace ExSymbiotes
     {
         private const float MeleeDamageRandomFactorMin = 0.8f;
         private const float MeleeDamageRandomFactorMax = 1.2f;
-
+        public Color moteColor;
+        
         protected override bool TryCastShot()
         {
             Pawn casterPawn = this.CasterPawn;
@@ -38,7 +39,7 @@ namespace ExSymbiotes
                 {
                     soundDef = thing.def.category != ThingCategory.Building ? this.SoundHitPawn() : this.SoundHitBuilding();
                     if (this.verbProps.impactMote != null)
-                        MoteMaker.MakeStaticMote(drawPos, map, this.verbProps.impactMote);
+                        MoteMaker.MakeStaticMote(drawPos, map, this.verbProps.impactMote).instanceColor = moteColor;
                     if (this.verbProps.impactFleck != null)
                         FleckMaker.Static(drawPos, map, this.verbProps.impactFleck);
                     BattleLogEntry_MeleeCombat combatLog = this.CreateCombatLog((Func<ManeuverDef, RulePackDef>)(maneuver => maneuver.combatLogRulesHit), true);
@@ -51,7 +52,7 @@ namespace ExSymbiotes
                     else
                     {
                         target.AssociateWithLog((LogEntry_DamageResult)combatLog);
-                        if (target.deflected /*&& combatLog != null && this.maneuver != null*/)
+                        if (target.deflected)
                         {
                             combatLog.RuleDef = this.maneuver.combatLogRulesDeflect;
                             combatLog.alwaysShowInCompact = false;
@@ -257,47 +258,6 @@ namespace ExSymbiotes
             damageInfo1.SetTool(this.tool);
             damageInfo1.SetWeaponQuality(qc);
             yield return damageInfo1;
-            // if (this.tool != null && this.tool.extraMeleeDamages != null)
-            // {
-            //     foreach (ExtraDamage extraMeleeDamage in this.tool.extraMeleeDamages)
-            //     {
-            //         if (Rand.Chance(extraMeleeDamage.chance))
-            //         {
-            //             float amount2 = extraMeleeDamage.amount;
-            //             float amount3 = Rand.Range(amount2 * MeleeDamageRandomFactorMin,
-            //                 amount2 * MeleeDamageRandomFactorMax);
-            //             DamageInfo damageInfo2 = new DamageInfo(extraMeleeDamage.def, amount3, extraMeleeDamage.AdjustedArmorPenetration((Verb)this, this.CasterPawn), instigator: this.CasterPawn, weapon: source);
-            //             damageInfo2.SetBodyRegion(depth: BodyPartDepth.Outside);
-            //             damageInfo2.SetWeaponBodyPartGroup(bodyPartGroupDef);
-            //             damageInfo2.SetWeaponHediff(hediffDef);
-            //             damageInfo2.SetAngle(direction);
-            //             yield return damageInfo2;
-            //         }
-            //     }
-            // }
-        
-            // if (this.surpriseAttack && (this.verbProps.surpriseAttack != null && !this.verbProps.surpriseAttack.extraMeleeDamages.NullOrEmpty<ExtraDamage>() || this.tool != null && this.tool.surpriseAttack != null && !this.tool.surpriseAttack.extraMeleeDamages.NullOrEmpty<ExtraDamage>()))
-            // {
-            //     IEnumerable<ExtraDamage> first = Enumerable.Empty<ExtraDamage>();
-            //     if (this.verbProps.surpriseAttack != null && this.verbProps.surpriseAttack.extraMeleeDamages != null)
-            //         first = first.Concat<ExtraDamage>(
-            //             (IEnumerable<ExtraDamage>)this.verbProps.surpriseAttack.extraMeleeDamages);
-            //     if (this.tool != null && this.tool.surpriseAttack != null &&
-            //         !this.tool.surpriseAttack.extraMeleeDamages.NullOrEmpty<ExtraDamage>())
-            //         first = first.Concat<ExtraDamage>(
-            //             (IEnumerable<ExtraDamage>)this.tool.surpriseAttack.extraMeleeDamages);
-            //     foreach (ExtraDamage extraDamage in first)
-            //     {
-            //         int amount4 = GenMath.RoundRandom(extraDamage.AdjustedDamageAmount((Verb)this, this.CasterPawn));
-            //         float armorPenetration2 = extraDamage.AdjustedArmorPenetration((Verb)this, this.CasterPawn);
-            //         DamageInfo damageInfo3 = new DamageInfo(extraDamage.def, (float)amount4, armorPenetration2, instigator: this.CasterPawn, weapon: source);
-            //         damageInfo3.SetBodyRegion(depth: BodyPartDepth.Outside);
-            //         damageInfo3.SetWeaponBodyPartGroup(bodyPartGroupDef);
-            //         damageInfo3.SetWeaponHediff(hediffDef);
-            //         damageInfo3.SetAngle(direction);
-            //         yield return damageInfo3;
-            //     }
-            // }
         }
 
         protected DamageWorker.DamageResult ApplyMeleeDamageToTarget(LocalTargetInfo target)
