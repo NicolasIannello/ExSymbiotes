@@ -47,7 +47,7 @@ namespace ExSymbiotes
             if (!this.Active && this.Pawn.Spawned)
             {
                 this.GunCompEq.verbTracker.VerbsTick();
-                if (this.AttackVerb.state == VerbState.Bursting)
+                if (this.AttackVerb.state == VerbState.Bursting || this.MeleeVerb.state == VerbState.Bursting)
                     return;
                 this.burstActivated = false;
                 if (this.WarmingUp)
@@ -112,6 +112,7 @@ namespace ExSymbiotes
         public LocalTargetInfo CurrentTarget => this.currentTargetInt;
         private bool WarmingUp => this.burstWarmupTicksLeft > 0;
         public Verb AttackVerb => this.GunCompEq.PrimaryVerb;
+        public Verb MeleeVerb => this.GunCompEq.AllVerbs[1];
         private bool PlayerControlled => this.Pawn.Faction == Faction.OfPlayer && !this.Pawn.Downed;
         protected virtual bool CanSetForcedTarget => this.PlayerControlled;
         private bool CanToggleHoldFire => this.PlayerControlled;
@@ -140,29 +141,22 @@ namespace ExSymbiotes
             else
             {
                 IntVec3 intVec3 = targ.Cell - this.Pawn.Position;
-                if ((double) intVec3.LengthHorizontal < (double) this.AttackVerb.verbProps.EffectiveMinRange(targ, (Thing) this.Pawn))
+                intVec3 = targ.Cell - this.Pawn.Position;
+                if ((double) intVec3.LengthHorizontal > (double) this.AttackVerb.EffectiveRange)
                 {
-                    Messages.Message((string) "MessageTargetBelowMinimumRange".Translate(), (LookTargets) (Thing) this.Pawn, MessageTypeDefOf.RejectInput, false);
+                    Messages.Message((string) "MessageTargetBeyondMaximumRange".Translate(), (LookTargets) (Thing) this.Pawn, MessageTypeDefOf.RejectInput, false);
                 }
                 else
                 {
-                    intVec3 = targ.Cell - this.Pawn.Position;
-                    if ((double) intVec3.LengthHorizontal > (double) this.AttackVerb.EffectiveRange)
+                    if (this.forcedTarget != targ)
                     {
-                        Messages.Message((string) "MessageTargetBeyondMaximumRange".Translate(), (LookTargets) (Thing) this.Pawn, MessageTypeDefOf.RejectInput, false);
+                        this.forcedTarget = targ;
+                        if (this.burstCooldownTicksLeft <= 0)
+                            this.TryStartShootSomething(false);
                     }
-                    else
-                    {
-                        if (this.forcedTarget != targ)
-                        {
-                            this.forcedTarget = targ;
-                            if (this.burstCooldownTicksLeft <= 0)
-                                this.TryStartShootSomething(false);
-                        }
-                        if (!this.holdFire)
-                            return;
-                        Messages.Message((string) "MessageTurretWontFireBecauseHoldFire".Translate((NamedArgument) this.Pawn.def.label), (LookTargets) (Thing) this.Pawn, MessageTypeDefOf.RejectInput, false);
-                    }
+                    if (!this.holdFire)
+                        return;
+                    Messages.Message((string) "MessageTurretWontFireBecauseHoldFire".Translate((NamedArgument) this.Pawn.def.label), (LookTargets) (Thing) this.Pawn, MessageTypeDefOf.RejectInput, false);
                 }
             }
         }
@@ -175,7 +169,6 @@ namespace ExSymbiotes
             }
             else
             {
-                int num = this.currentTargetInt.IsValid ? 1 : 0;
                 this.currentTargetInt = !this.forcedTarget.IsValid ? this.TryFindNewTarget() : this.forcedTarget;
                 if (this.currentTargetInt.IsValid)
                 {
@@ -207,7 +200,7 @@ namespace ExSymbiotes
                 flags = flags | TargetScanFlags.NeedLOSToAll | TargetScanFlags.LOSBlockableByGas;
             if (this.AttackVerb.IsIncendiary_Ranged())
                 flags |= TargetScanFlags.NeedNonBurning;
-            return (LocalTargetInfo) (Thing) AttackTargetFinder.BestShootTargetFromCurrentPosition(searcher, flags, new Predicate<Thing>(this.IsValidTarget));
+            return (LocalTargetInfo) (Thing) AttackTargetFinder.BestAttackTarget(searcher, flags, new Predicate<Thing>(this.IsValidTarget));
         }
         
         private IAttackTargetSearcher TargSearcher()
@@ -235,7 +228,10 @@ namespace ExSymbiotes
         
         protected virtual void BeginBurst()
         {
-            this.AttackVerb.TryStartCastOn(this.CurrentTarget);
+            if (!this.AttackVerb.TryStartCastOn(this.CurrentTarget))
+            {
+                this.MeleeVerb.TryStartCastOn(this.CurrentTarget);
+            }
             this.OnAttackedTarget(this.CurrentTarget);
         }
         
