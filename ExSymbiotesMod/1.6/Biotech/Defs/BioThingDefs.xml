@@ -2,18 +2,36 @@
 <Defs>
     <ThingDef ParentName="ExSymbiotes_TendrilTurret">
         <defName>ExSymbiotes_TendrilTurretPurple</defName>
+        <statBases>
+            <AccuracyTouch>0.20</AccuracyTouch>
+            <AccuracyShort>0.40</AccuracyShort>
+            <AccuracyMedium>0.70</AccuracyMedium>
+            <AccuracyLong>0.90</AccuracyLong>
+            <RangedWeapon_Cooldown>0</RangedWeapon_Cooldown>
+            <DeteriorationRate>0</DeteriorationRate>
+            <Mass>5</Mass>
+            <Flammability>0</Flammability>
+        </statBases>
         <verbs Inherit="False">
             <li>
                 <verbClass>Verb_Shoot</verbClass>
                 <defaultProjectile>ExSymbiotes_Bullet_ChargeLance</defaultProjectile>
                 <warmupTime>0</warmupTime>
                 <range>30</range>
-                <minRange>0</minRange>
                 <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
                 <burstShotCount>6</burstShotCount>
                 <soundCast>Shot_ChargeRifle</soundCast>
                 <soundCastTail>GunTail_Heavy</soundCastTail>
                 <muzzleFlashScale>9</muzzleFlashScale>
+            </li>
+            <li>
+                <verbClass>ExSymbiotes.Verb_SymbioticTendrils</verbClass>
+                <meleeDamageDef>Cut</meleeDamageDef>
+                <range>1.5</range>
+                <soundCast>Ability_SpineLaunch</soundCast>
+                <meleeDamageBaseAmount>8</meleeDamageBaseAmount>
+                <meleeArmorPenetrationBase>0.5</meleeArmorPenetrationBase>
+                <impactMote>ExSymbiotes_Mote_Slash</impactMote>
             </li>
         </verbs>
     </ThingDef>
@@ -31,7 +49,7 @@
             <damageDef>Bullet</damageDef>
             <damageAmountBase>20</damageAmountBase>
             <armorPenetrationBase>1</armorPenetrationBase>
-            <stoppingPower>1.5</stoppingPower>
+            <stoppingPower>3</stoppingPower>
             <speed>120</speed>
         </projectile>
     </ThingDef>
