@@ -1556,4 +1556,89 @@
             </li>
         </stages>
     </HediffDef>
+
+    <!--        <renderNodeProperties>-->
+    <!--            <li Class="ExSymbiotes.PawnRenderNodeProperties_SpasticSymbiote">-->
+    <!--                <debugLabel>SymbioteTendrilGreenRight</debugLabel>-->
+    <!--                <texPaths>-->
+    <!--                    <li>Things/Pawn/Humanlike/BodyAttachments/FleshWhipLimb/FleshWhipLimbD</li>-->
+    <!--                </texPaths>-->
+    <!--                <parentTagDef>Body</parentTagDef>-->
+    <!--                <overrideMeshSize>1</overrideMeshSize>-->
+    <!--                <drawSize>2</drawSize>-->
+    <!--                <colorType>Skin</colorType>-->
+    <!--                <rotDrawMode>Fresh, Rotting</rotDrawMode>-->
+    <!--                <useSkinShader>true</useSkinShader>-->
+    <!--                <useRottenColor>true</useRottenColor>-->
+    <!--                <rotationRange>-15~15</rotationRange>-->
+    <!--                <durationTicksRange>10~35</durationTicksRange>-->
+    <!--                <nextSpasmTicksRange>10~50</nextSpasmTicksRange>-->
+    <!--                <drawData>-->
+    <!--                    <scaleOffsetByBodySize>true</scaleOffsetByBodySize>-->
+    <!--                    <dataSouth>-->
+    <!--                        <offset>(-0.1, 0, 0.05)</offset>-->
+    <!--                        <rotationOffset>150</rotationOffset>-->
+    <!--                        <layer>-1</layer>-->
+    <!--                        <flip>true</flip>-->
+    <!--                    </dataSouth>-->
+    <!--                    <dataNorth>-->
+    <!--                        <offset>(0.1, 0, -0.15)</offset>-->
+    <!--                        <rotationOffset>-20</rotationOffset>-->
+    <!--                        <layer>100</layer>-->
+    <!--                    </dataNorth>-->
+    <!--                    <dataEast>-->
+    <!--                        <offset>(-0.1, 0, -0.05)</offset>-->
+    <!--                        <rotationOffset>-90</rotationOffset>-->
+    <!--                        <layer>90</layer>-->
+    <!--                    </dataEast>-->
+    <!--                    <dataWest>-->
+    <!--                        <offset>(0.1, 0, 0.05)</offset>-->
+    <!--                        <rotationOffset>-90</rotationOffset>-->
+    <!--                        <layer>0</layer>-->
+    <!--                        <flip>true</flip>-->
+    <!--                    </dataWest>-->
+    <!--                </drawData>-->
+    <!--            </li>-->
+    <!--            <li Class="ExSymbiotes.PawnRenderNodeProperties_SpasticSymbiote">-->
+    <!--                <debugLabel>SymbioteTendrilGreenLeft</debugLabel>-->
+    <!--                <texPaths>-->
+    <!--                    <li>Things/Pawn/Humanlike/BodyAttachments/FleshWhipLimb/FleshWhipLimbD</li>-->
+    <!--                </texPaths>-->
+    <!--                <parentTagDef>Body</parentTagDef>-->
+    <!--                <overrideMeshSize>1</overrideMeshSize>-->
+    <!--                <drawSize>2</drawSize>-->
+    <!--                <colorType>Skin</colorType>-->
+    <!--                <rotDrawMode>Fresh, Rotting</rotDrawMode>-->
+    <!--                <useSkinShader>true</useSkinShader>-->
+    <!--                <useRottenColor>true</useRottenColor>-->
+    <!--                <rotationRange>-15~15</rotationRange>-->
+    <!--                <durationTicksRange>10~35</durationTicksRange>-->
+    <!--                <nextSpasmTicksRange>10~50</nextSpasmTicksRange>-->
+    <!--                <drawData>-->
+    <!--                    <scaleOffsetByBodySize>true</scaleOffsetByBodySize>-->
+    <!--                    <dataSouth>-->
+    <!--                        <offset>(0.1, 0, 0.05)</offset>-->
+    <!--                        <rotationOffset>150</rotationOffset>-->
+    <!--                        <layer>-1</layer>-->
+    <!--                    </dataSouth>-->
+    <!--                    <dataNorth>-->
+    <!--                        <offset>(-0.1, 0, -0.2)</offset>-->
+    <!--                        <rotationOffset>-20</rotationOffset>-->
+    <!--                        <layer>101</layer>-->
+    <!--                        <flip>true</flip>-->
+    <!--                    </dataNorth>-->
+    <!--                    <dataEast>-->
+    <!--                        <offset>(-0.1, 0, 0.05)</offset>-->
+    <!--                        <rotationOffset>-90</rotationOffset>-->
+    <!--                        <layer>0</layer>-->
+    <!--                    </dataEast>-->
+    <!--                    <dataWest>-->
+    <!--                        <offset>(0.1, 0, 0.05)</offset>-->
+    <!--                        <rotationOffset>-90</rotationOffset>-->
+    <!--                        <layer>90</layer>-->
+    <!--                        <flip>true</flip>-->
+    <!--                    </dataWest>-->
+    <!--                </drawData>-->
+    <!--            </li>-->
+    <!--        </renderNodeProperties>-->
 </Defs>
