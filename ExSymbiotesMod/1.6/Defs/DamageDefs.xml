@@ -32,7 +32,7 @@
         <constantStunDurationTicks>600</constantStunDurationTicks>
     </DamageDef>
     
-    <DamageDef ParentName="StunBase">
+    <DamageDef Name="ExSymbiotes_SymbioticWhipDamage" ParentName="StunBase">
         <defName>ExSymbiotes_SymbioticWhip</defName>
         <workerClass>ExSymbiotes.DamageWorker_SymbioticWhip</workerClass>
         <defaultDamage>0</defaultDamage>
@@ -41,8 +41,14 @@
         <defaultDamage>5</defaultDamage>
         <combatLogRules>Damage_Stun</combatLogRules>
         <causeStun>true</causeStun>
-        <constantStunDurationTicks>300</constantStunDurationTicks>
+        <constantStunDurationTicks>120</constantStunDurationTicks>
         <explosionCellFleck>BlastDry</explosionCellFleck>
         <soundExplosion>Explosion_Stun</soundExplosion>
+    </DamageDef>
+
+    <DamageDef ParentName="ExSymbiotes_SymbioticWhipDamage">
+        <defName>ExSymbiotes_SymbioticEntangle</defName>
+        <workerClass>ExSymbiotes.DamageWorker_SymbioticEntangle</workerClass>
+        <constantStunDurationTicks>300</constantStunDurationTicks>
     </DamageDef>
 </Defs>
