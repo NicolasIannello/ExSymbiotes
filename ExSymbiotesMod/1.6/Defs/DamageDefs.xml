@@ -49,6 +49,6 @@
     <DamageDef ParentName="ExSymbiotes_SymbioticWhipDamage">
         <defName>ExSymbiotes_SymbioticEntangle</defName>
         <workerClass>ExSymbiotes.DamageWorker_SymbioticEntangle</workerClass>
-        <constantStunDurationTicks>300</constantStunDurationTicks>
+        <constantStunDurationTicks>150</constantStunDurationTicks>
     </DamageDef>
 </Defs>
