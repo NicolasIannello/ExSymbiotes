@@ -336,7 +336,7 @@
         </comps>
     </AbilityDef>
     
-    <AbilityDef>
+    <AbilityDef Name="ExSymbiotes_SymbioticWhip">
         <defName>ExSymbiotes_SymbioticWhip</defName>
         <label>symbiotic whip</label>
         <description>The symbiote lashes out a tendril to bring a objetive closer.</description>
@@ -344,7 +344,7 @@
         <cooldownTicksRange>30</cooldownTicksRange>
         <writeCombatLog>True</writeCombatLog>
         <targetRequired>true</targetRequired>
-        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
         <verbProperties>
             <verbClass>Verb_CastAbility</verbClass>
             <warmupTime>0.5</warmupTime>
@@ -365,10 +365,28 @@
         </verbProperties>
         <comps>
             <li Class="ExSymbiotes.CompProperties_AbilitySymbiosisCost">
-                <symbiosisCost>4</symbiosisCost>
+                <symbiosisCost>7</symbiosisCost>
             </li>
             <li Class="CompProperties_AbilityLaunchProjectile">
                 <projectileDef>ExSymbiotes_TendrilWhip</projectileDef>
+            </li>
+        </comps>
+    </AbilityDef>
+    
+    <AbilityDef ParentName="ExSymbiotes_SymbioticWhip">
+        <defName>ExSymbiotes_SymbioticEntangle</defName>
+        <label>symbiotic entangle</label>
+        <description>The symbiote lashes out two tendrils to hold a objetive in place for a few seconds.</description>
+        <iconPath>Things/Mote/SymbioteHarbingerConsumeRoots</iconPath>
+        <verbProperties>
+            <range>7.9</range>
+        </verbProperties>
+        <comps Inherit="False">
+            <li Class="ExSymbiotes.CompProperties_AbilitySymbiosisCost">
+                <symbiosisCost>5</symbiosisCost>
+            </li>
+            <li Class="CompProperties_AbilityLaunchProjectile">
+                <projectileDef>ExSymbiotes_TendrilEntangle</projectileDef>
             </li>
         </comps>
     </AbilityDef>
