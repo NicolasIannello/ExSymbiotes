@@ -25,7 +25,7 @@ namespace ExSymbiotes
                     float flightDurationMin = flyer.def.pawnFlyer.flightDurationMin;
                     float totalTicks = Mathf.CeilToInt(Mathf.Max(flightDurationMin * 60f, distance / flightSpeed * 60f)) + (float)dinfo.Def.constantStunDurationTicks;
                     float scale = pawn.BodySize > 3 ? pawn.BodySize / 2 : pawn.BodySize;
-                    MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, totalTicks / 60);
+                    MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, totalTicks / 60f);
                     damageResult.stunned = true;
                 }
             }
@@ -46,7 +46,7 @@ namespace ExSymbiotes
                 if (pawn.stances.stunner != null)
                 {
                     float scale = pawn.BodySize > 3 ? pawn.BodySize / 2 : pawn.BodySize;
-                    MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, (int)dinfo.Def.constantStunDurationTicks / 60);
+                    MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, (int)dinfo.Def.constantStunDurationTicks / 60f);
                     damageResult.stunned = true;
                 }
                 Job job = JobMaker.MakeJob(ExSymbiotesDefOf.ExSymbiotes_SymbioticEntangle, pawn);

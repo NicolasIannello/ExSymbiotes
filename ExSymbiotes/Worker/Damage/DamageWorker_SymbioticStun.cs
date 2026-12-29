@@ -20,7 +20,7 @@ namespace ExSymbiotes
                 {
                     float scale = pawn.BodySize>3 ? pawn.BodySize/2 : pawn.BodySize;
                     pawn.stances.stunner.StunFor((int)dinfo.Def.constantStunDurationTicks, dinfo.Instigator, showMote:false);
-                    MoteMaker.MakeAttachedOverlay(pawn, moteDef, Vector3.zero, scale, (float)dinfo.Def.constantStunDurationTicks/60);
+                    MoteMaker.MakeAttachedOverlay(pawn, moteDef, Vector3.zero, scale, (float)dinfo.Def.constantStunDurationTicks/60f);
                     damageResult.stunned = true;
                 }
             }
