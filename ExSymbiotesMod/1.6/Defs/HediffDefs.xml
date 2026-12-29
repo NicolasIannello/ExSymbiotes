@@ -316,6 +316,7 @@
                     <li MayRequire="Ludeon.RimWorld.Biotech">ExSymbiotes_SymbioticLongjump</li>
                     <li>ExSymbiotes_SymbioticStun</li>
                     <li>ExSymbiotes_SymbioticWhip</li>
+                    <li>ExSymbiotes_SymbioticEntangle</li>
                 </abilityDefs>
             </li>
             <li Class="ExSymbiotes.HediffCompProperties_Stats">

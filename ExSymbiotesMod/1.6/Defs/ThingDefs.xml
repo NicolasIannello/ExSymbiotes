@@ -88,7 +88,7 @@
         </projectile>
     </ThingDef>
 
-    <ThingDef>
+    <ThingDef Name="ExSymbiotes_TendrilWhip">
         <defName>ExSymbiotes_TendrilWhip</defName>
         <label>tendril whip</label>
         <category>Projectile</category>
@@ -112,6 +112,13 @@
                 <fleckDef>ExSymbiotes_PsycastPsychicLine</fleckDef>
             </li>
         </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ExSymbiotes_TendrilWhip">
+        <defName>ExSymbiotes_TendrilEntangle</defName>
+        <projectile>
+            <damageDef>ExSymbiotes_SymbioticEntangle</damageDef>
+        </projectile>
     </ThingDef>
 
     <ThingDef ParentName="ExSymbiotes_TendrilSpine">

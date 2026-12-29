@@ -1,6 +1,7 @@
 ﻿using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 using Verse.Sound;
 
 namespace ExSymbiotes
@@ -27,6 +28,30 @@ namespace ExSymbiotes
                     MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, totalTicks / 60);
                     damageResult.stunned = true;
                 }
+            }
+            return damageResult;
+        }
+    }
+
+    public class DamageWorker_SymbioticEntangle : DamageWorker
+    {
+        public override DamageWorker.DamageResult Apply(DamageInfo dinfo, Thing victim)
+        {
+            DamageWorker.DamageResult damageResult = base.Apply(dinfo, victim);
+            if (victim is Pawn pawn)
+            {
+                pawn.stances.stunner.StunFor((int)dinfo.Def.constantStunDurationTicks, dinfo.Instigator, showMote: false);
+                IntVec3 pos = pawn.Position;
+                SoundDefOf.MeleeHit_Unarmed.PlayOneShot((SoundInfo)(Thing)pawn);
+                if (pawn.stances.stunner != null)
+                {
+                    float scale = pawn.BodySize > 3 ? pawn.BodySize / 2 : pawn.BodySize;
+                    MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, (int)dinfo.Def.constantStunDurationTicks / 60);
+                    damageResult.stunned = true;
+                }
+                Job job = JobMaker.MakeJob(ExSymbiotesDefOf.ExSymbiotes_SymbioticEntangle, pawn);
+                ((Pawn)dinfo.Instigator).jobs.EndCurrentJob(JobCondition.InterruptForced, false);
+                ((Pawn)dinfo.Instigator).jobs.StartJob(job);
             }
             return damageResult;
         }

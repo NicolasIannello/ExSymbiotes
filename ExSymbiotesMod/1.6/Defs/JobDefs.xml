@@ -33,6 +33,14 @@
         <driverClass>ExSymbiotes.JobDriver_InspectStrangeAsteroid</driverClass>
         <reportString>inspecting TargetA.</reportString>
     </JobDef>
+
+    <JobDef>
+        <defName>ExSymbiotes_SymbioticEntangle</defName>
+        <driverClass>ExSymbiotes.JobDriver_SymbioticEntangle</driverClass>
+        <reportString>holding down TargetA.</reportString>
+        <abilityCasting>true</abilityCasting>
+    </JobDef>
+    
 <!--        DUTY            -->
     <DutyDef>
         <defName>ExSymbiotes_SymbioteStalkWander</defName>

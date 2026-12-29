@@ -90,6 +90,7 @@ namespace ExSymbiotes
         public static EffecterDef ExSymbiotes_VoidStructureActivated;
         public static EffecterDef ExSymbiotes_VoidStructureActivatedBlack;
         public static FactionDef ExSymbiotes_Symbiotes;
+        public static FleckDef ExSymbiotes_PsycastPsychicLine;
         public static FleckDef ExSymbiotes_PsycastPsychicLineBack;
         public static HediffDef ExSymbiotes_Symbiosis;
         public static HediffDef ExSymbiotes_Symbiosis_Red;
@@ -115,6 +116,7 @@ namespace ExSymbiotes
         public static JobDef ExSymbiotes_UseVerbOnThing;
         public static JobDef ExSymbiotes_RemoveSymbiote;
         public static JobDef ExSymbiotes_InspectStrangeAsteroid;
+        public static JobDef ExSymbiotes_SymbioticEntangle;
         [MayRequireOdyssey] 
         public static OrbitalDebrisDef ExSymbiotes_OrbitalDebris;
         public static PawnGroupKindDef ExSymbiotes_Symbiote_PawnGroupKind;
