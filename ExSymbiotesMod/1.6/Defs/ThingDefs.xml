@@ -119,6 +119,11 @@
         <projectile>
             <damageDef>ExSymbiotes_SymbioticEntangle</damageDef>
         </projectile>
+        <comps Inherit="False">
+            <li Class="ExSymbiotes.CompProperties_ProjectileFleck">
+                <fleckDef>ExSymbiotes_PsycastPsychicLineDouble</fleckDef>
+            </li>
+        </comps>
     </ThingDef>
 
     <ThingDef ParentName="ExSymbiotes_TendrilSpine">

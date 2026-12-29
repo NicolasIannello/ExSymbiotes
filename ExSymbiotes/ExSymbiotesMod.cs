@@ -90,7 +90,8 @@ namespace ExSymbiotes
         public static EffecterDef ExSymbiotes_VoidStructureActivated;
         public static EffecterDef ExSymbiotes_VoidStructureActivatedBlack;
         public static FactionDef ExSymbiotes_Symbiotes;
-        public static FleckDef ExSymbiotes_PsycastPsychicLine;
+        public static FleckDef ExSymbiotes_PsycastPsychicLineDouble;
+        public static FleckDef ExSymbiotes_PsycastPsychicLineBackDouble;
         public static FleckDef ExSymbiotes_PsycastPsychicLineBack;
         public static HediffDef ExSymbiotes_Symbiosis;
         public static HediffDef ExSymbiotes_Symbiosis_Red;

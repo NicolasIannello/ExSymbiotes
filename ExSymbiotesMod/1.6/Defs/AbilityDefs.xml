@@ -377,7 +377,7 @@
         <defName>ExSymbiotes_SymbioticEntangle</defName>
         <label>symbiotic entangle</label>
         <description>The symbiote lashes out two tendrils to hold a objetive in place for a few seconds.</description>
-        <iconPath>Things/Mote/SymbioteHarbingerConsumeRoots</iconPath>
+        <iconPath>Things/Mote/SymbioteYellowWhipDouble</iconPath>
         <verbProperties>
             <range>4.9</range>
         </verbProperties>

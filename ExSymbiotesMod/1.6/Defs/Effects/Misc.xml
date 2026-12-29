@@ -70,7 +70,7 @@
         </graphicData>
     </FleckDef>
 
-    <FleckDef ParentName="FleckBase_Thrown">
+    <FleckDef Name="ExSymbiotes_PsycastPsychicLine" ParentName="FleckBase_Thrown">
         <defName>ExSymbiotes_PsycastPsychicLine</defName>
         <altitudeLayer>MoteOverhead</altitudeLayer>
         <fadeInTime>0</fadeInTime>
@@ -81,7 +81,14 @@
         </graphicData>
     </FleckDef>
 
-    <FleckDef ParentName="FleckBase_Thrown">
+    <FleckDef ParentName="ExSymbiotes_PsycastPsychicLine">
+        <defName>ExSymbiotes_PsycastPsychicLineDouble</defName>
+        <graphicData>
+            <texPath>Things/Mote/SymbioteYellowWhipDouble</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef Name="ExSymbiotes_PsycastPsychicLineBack" ParentName="FleckBase_Thrown">
         <defName>ExSymbiotes_PsycastPsychicLineBack</defName>
         <altitudeLayer>MoteOverhead</altitudeLayer>
         <fadeInTime>0</fadeInTime>
@@ -91,6 +98,13 @@
         <graphicData>
             <graphicClass>ExSymbiotes.Graphic_FleckSymbiote</graphicClass>
             <texPath>Things/Mote/SymbioteYellowWhip</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef ParentName="ExSymbiotes_PsycastPsychicLineBack">
+        <defName>ExSymbiotes_PsycastPsychicLineBackDouble</defName>
+        <graphicData>
+            <texPath>Things/Mote/SymbioteYellowWhipDouble</texPath>
         </graphicData>
     </FleckDef>
     

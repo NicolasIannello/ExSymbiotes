@@ -32,7 +32,7 @@ namespace ExSymbiotes
             {
                 if(!this.TargetPawnA.Dead && this.TargetPawnA.stances.stunner.StunTicksLeft < Extendticks)
                     this.TargetPawnA.stances.stunner.StopStun();
-                FleckMaker.ConnectingLine(this.pawn.DrawPos, this.TargetPawnA.DrawPos, ExSymbiotesDefOf.ExSymbiotes_PsycastPsychicLineBack, this.pawn.Map);
+                FleckMaker.ConnectingLine(this.pawn.DrawPos, this.TargetPawnA.DrawPos, ExSymbiotesDefOf.ExSymbiotes_PsycastPsychicLineBackDouble, this.pawn.Map);
                 if(mote != null)
                     mote.Destroy();
             }));
@@ -41,8 +41,8 @@ namespace ExSymbiotes
             toil.tickIntervalAction = (Action<int>)(delta =>
             {
                 this.pawn.rotationTracker.FaceTarget((LocalTargetInfo)this.TargetThingA);
-                FleckMaker.ConnectingLine(this.pawn.DrawPos, this.TargetPawnA.DrawPos, ExSymbiotesDefOf.ExSymbiotes_PsycastPsychicLine, this.pawn.Map);
-                if (ticksLeftThisToil == 1 && this.Comp.Energy>1)
+                FleckMaker.ConnectingLine(this.pawn.DrawPos, this.TargetPawnA.DrawPos, ExSymbiotesDefOf.ExSymbiotes_PsycastPsychicLineDouble, this.pawn.Map);
+                if (ticksLeftThisToil == 1 && this.Comp.Energy>0)
                 {
                     ticksLeftThisToil = Extendticks;
                     this.Comp.RemoveSymbiosis(1);
