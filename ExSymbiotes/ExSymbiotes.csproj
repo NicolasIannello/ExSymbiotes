@@ -194,6 +194,7 @@
 <!--    <Compile Include="Job\JobDriver_RemoveSymbiote.cs" />-->
 <!--    <Compile Include="Job\JobDriver_SymbioteCastVerb.cs" />-->
 <!--    <Compile Include="Job\JobDriver_SymbioteDigest.cs" />-->
+<!--    <Compile Include="Job\JobDriver_SymbioticEntangle.cs" />-->
 <!--    <Compile Include="Job\JobDriver_SymbioticShield.cs" />-->
 <!--    <Compile Include="Job\JobGiver_FindHost.cs" />-->
 <!--    <Compile Include="Job\JobGiver_GetSymbiosisNutrients.cs" />-->
