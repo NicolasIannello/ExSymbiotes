@@ -28,6 +28,17 @@ namespace ExSymbiotes
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            float scale = this.TargetPawnA.BodySize > 3 ? this.TargetPawnA.BodySize / 2 : this.TargetPawnA.BodySize;
+            float skill = this.TargetPawnA.BodySize;
+            if (this.TargetPawnA.def.race.Humanlike)
+                skill += this.TargetPawnA.skills.GetSkill(SkillDefOf.Melee).Level / 2f;
+            else if (this.TargetPawnA.def.race.IsMechanoid || this.TargetPawnA.def.race.IsAnomalyEntity || this.TargetPawnA.def.race.Insect)
+                skill += 10;
+            else
+                skill += 5;
+            if (this.TargetPawnA.kindDef.isBoss)
+                skill += 10;
+            
             this.AddFinishAction((Action<JobCondition>)(jobCondition =>
             {
                 if(!this.TargetPawnA.Dead && this.TargetPawnA.stances.stunner.StunTicksLeft < Extendticks)
@@ -44,17 +55,21 @@ namespace ExSymbiotes
                 FleckMaker.ConnectingLine(this.pawn.DrawPos, this.TargetPawnA.DrawPos, ExSymbiotesDefOf.ExSymbiotes_PsycastPsychicLineDouble, this.pawn.Map);
                 if (ticksLeftThisToil == 1 && this.Comp.Energy>0)
                 {
-                    ticksLeftThisToil = Extendticks;
                     this.Comp.RemoveSymbiosis(1);
-                    this.TargetPawnA.stances.stunner.StunFor(Extendticks, this.pawn, showMote: false);
-                    float scale = this.TargetPawnA.BodySize > 3 ? this.TargetPawnA.BodySize / 2 : this.TargetPawnA.BodySize;
-                    mote = MoteMaker.MakeAttachedOverlay(this.TargetPawnA, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, Extendticks / 60f);
+                    if (!Rand.Chance(skill / 100f))
+                    {
+                        ticksLeftThisToil = Extendticks;
+                        this.TargetPawnA.stances.stunner.StunFor(Extendticks, this.pawn, showMote: false);
+                        mote = MoteMaker.MakeAttachedOverlay(this.TargetPawnA, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, Extendticks / 60f);
+                    }
+                    else
+                        Messages.Message((string)"ExSymbiotes.AbilityEntangle".Translate(this.TargetPawnA.LabelShort, this.pawn.LabelShort), (LookTargets)this.TargetPawnA, MessageTypeDefOf.NegativeEvent);
                 }
             });
             toil.defaultCompleteMode = ToilCompleteMode.Delay;
             toil.defaultDuration = DurationTicks;
             toil.handlingFacing = true;
-            toil.AddFailCondition((Func<bool>)(() => this.TargetPawnA.Dead || !GenSight.LineOfSight(this.pawn.Position, this.TargetPawnA.Position, this.pawn.Map) || this.pawn.Position.DistanceTo(TargetPawnA.Position) > 4.9f));
+            toil.AddFailCondition((Func<bool>)(() => this.TargetPawnA.Dead || !GenSight.LineOfSight(this.pawn.Position, this.TargetPawnA.Position, this.pawn.Map) || this.pawn.Position.DistanceTo(TargetPawnA.Position) > 6f));
             yield return toil;
         }
     }

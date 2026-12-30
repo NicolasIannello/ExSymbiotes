@@ -83,4 +83,7 @@
 
     <ExSymbiotes.LetterLabelSymbiotePods>Symbiote pods</ExSymbiotes.LetterLabelSymbiotePods>
     <ExSymbiotes.SymbiotePods>Symbiotes pods launched from the symbiote asteroid.</ExSymbiotes.SymbiotePods>
+
+    <ExSymbiotes.AbilityEntangle>{0} has freed from {1} grasp.</ExSymbiotes.AbilityEntangle>
+    <ExSymbiotes.AbilityWhip>{0} is to heavy for {1} to move.</ExSymbiotes.AbilityWhip>
 </LanguageData>
