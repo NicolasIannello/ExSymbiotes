@@ -361,6 +361,7 @@
             <range>30</range>
             <targetParams>
                 <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
             </targetParams>
         </verbProperties>
         <comps>
@@ -379,7 +380,7 @@
         <description>The symbiote lashes out two tendrils to hold a objetive in place for a few seconds.</description>
         <iconPath>Things/Mote/SymbioteYellowWhipDouble</iconPath>
         <verbProperties>
-            <range>4.9</range>
+            <range>5.9</range>
         </verbProperties>
         <comps Inherit="False">
             <li Class="ExSymbiotes.CompProperties_AbilitySymbiosisCost">
