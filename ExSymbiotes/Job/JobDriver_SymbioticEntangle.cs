@@ -29,7 +29,7 @@ namespace ExSymbiotes
         protected override IEnumerable<Toil> MakeNewToils()
         {
             float scale = this.TargetPawnA.BodySize > 3 ? this.TargetPawnA.BodySize / 2 : this.TargetPawnA.BodySize;
-            float skill = this.TargetPawnA.BodySize;
+            float skill = 2 * this.TargetPawnA.BodySize;
             if (this.TargetPawnA.def.race.Humanlike)
                 skill += this.TargetPawnA.skills.GetSkill(SkillDefOf.Melee).Level / 2f;
             else if (this.TargetPawnA.def.race.IsMechanoid || this.TargetPawnA.def.race.IsAnomalyEntity || this.TargetPawnA.def.race.Insect)
