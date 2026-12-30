@@ -16,14 +16,24 @@ namespace ExSymbiotes
                 pawn.stances.stunner.StunFor((int)dinfo.Def.constantStunDurationTicks, dinfo.Instigator, showMote:false);
                 IntVec3 pos = pawn.Position;
                 SoundDefOf.MeleeHit_Unarmed.PlayOneShot((SoundInfo) (Thing) pawn);
-                PawnFlyer flyer = PawnFlyer.MakeFlyer(ThingDefOf.PawnFlyer_Stun, pawn, dinfo.Instigator.Position, null,SoundDefOf.MeleeHit_Unarmed, overrideStartVec: (pos.ToVector3() + new Vector3(0.0f, 0.0f, -1f)));
-                GenSpawn.Spawn(flyer, pos, dinfo.Instigator.Map);
+                PawnFlyer flyer = null;
+                if(pawn.BodySize>3.5f)
+                    Messages.Message((string)"ExSymbiotes.AbilityWhip".Translate(pawn.LabelShort, dinfo.Instigator.LabelShort), (LookTargets)pawn, MessageTypeDefOf.NegativeEvent);
+                else
+                {
+                    flyer = PawnFlyer.MakeFlyer(ThingDefOf.PawnFlyer_Stun, pawn, dinfo.Instigator.Position, null, SoundDefOf.MeleeHit_Unarmed, overrideStartVec: (pos.ToVector3() + new Vector3(0.0f, 0.0f, -1f)));
+                    GenSpawn.Spawn(flyer, pos, dinfo.Instigator.Map);
+                }
                 if (pawn.stances.stunner != null)
                 {
-                    float distance = dinfo.Instigator.Position.DistanceTo(pawn.Position);
-                    float flightSpeed = flyer.def.pawnFlyer.flightSpeed;
-                    float flightDurationMin = flyer.def.pawnFlyer.flightDurationMin;
-                    float totalTicks = Mathf.CeilToInt(Mathf.Max(flightDurationMin * 60f, distance / flightSpeed * 60f)) + (float)dinfo.Def.constantStunDurationTicks;
+                    float totalTicks = (float)dinfo.Def.constantStunDurationTicks;
+                    if (flyer != null)
+                    {
+                        float distance = dinfo.Instigator.Position.DistanceTo(pawn.Position);
+                        float flightSpeed = flyer.def.pawnFlyer.flightSpeed;
+                        float flightDurationMin = flyer.def.pawnFlyer.flightDurationMin; 
+                        totalTicks = Mathf.CeilToInt(Mathf.Max(flightDurationMin * 60f, distance / flightSpeed * 60f)) + (float)dinfo.Def.constantStunDurationTicks;
+                    }
                     float scale = pawn.BodySize > 3 ? pawn.BodySize / 2 : pawn.BodySize;
                     MoteMaker.MakeAttachedOverlay(pawn, ExSymbiotesDefOf.ExSymbiotes_Mote_HarbingerTreeRoots, Vector3.zero, scale, totalTicks / 60f);
                     damageResult.stunned = true;
