@@ -83,8 +83,8 @@
         </graphicData>
         <projectile>
             <damageAmountBase>8</damageAmountBase>
-            <armorPenetrationBase>0.5</armorPenetrationBase>
-            <stoppingPower>1.2</stoppingPower>
+            <armorPenetrationBase>0.4</armorPenetrationBase>
+            <stoppingPower>0.3</stoppingPower>
         </projectile>
     </ThingDef>
 

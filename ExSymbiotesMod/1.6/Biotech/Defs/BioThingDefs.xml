@@ -47,9 +47,8 @@
         </graphicData>
         <projectile>
             <damageDef>Bullet</damageDef>
-            <damageAmountBase>20</damageAmountBase>
-            <armorPenetrationBase>1</armorPenetrationBase>
-            <stoppingPower>3</stoppingPower>
+            <damageAmountBase>15</damageAmountBase>
+            <stoppingPower>1</stoppingPower>
             <speed>120</speed>
         </projectile>
     </ThingDef>
